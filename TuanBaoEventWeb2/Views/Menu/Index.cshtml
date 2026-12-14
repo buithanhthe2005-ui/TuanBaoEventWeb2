@@ -1,0 +1,316 @@
+﻿
+@model IEnumerable<TuanBaoEventWeb2.Models.Menu>
+
+@{
+    ViewData["Title"] = "Thực đơn | Tuấn Bảo Palace";
+    var categories = ViewBag.Categories as IEnumerable<string>
+                     ?? Enumerable.Empty<string>();
+}
+
+<style>
+    .menu-page {
+        background: #F7F5EF;
+        min-height: 100vh;
+        padding-bottom: 60px;
+    }
+
+    .menu-banner {
+        background: linear-gradient(135deg, #003C32, #14594B);
+        color: white;
+        text-align: center;
+        padding: 65px 20px;
+        border-bottom: 4px solid #D4AF55;
+    }
+
+    .menu-banner h1 {
+        font-size: 38px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+    }
+
+    .menu-banner p {
+        color: #E8E3D5;
+        margin: 0;
+    }
+
+    .gold-text {
+        color: #D4AF55;
+    }
+
+    .menu-container {
+        max-width: 1200px;
+        margin: 35px auto;
+        padding: 0 18px;
+    }
+
+    .menu-filter {
+        background: white;
+        padding: 20px;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px rgba(0,0,0,.06);
+        margin-bottom: 30px;
+    }
+
+    .menu-filter .form-control,
+    .menu-filter .form-select {
+        min-height: 45px;
+        border-radius: 8px;
+    }
+
+    .btn-gold {
+        background: #D4AF55;
+        color: #003C32;
+        font-weight: 700;
+        border: none;
+        min-height: 45px;
+        padding: 0 25px;
+        border-radius: 8px;
+    }
+
+    .btn-gold:hover {
+        background: #B38C35;
+        color: white;
+    }
+
+    .menu-card {
+        height: 100%;
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,.07);
+        transition: .25s;
+        position: relative;
+    }
+
+    .menu-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 28px rgba(0,0,0,.13);
+    }
+
+    .menu-image {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        background: #eee;
+    }
+
+    .menu-content {
+        padding: 20px;
+    }
+
+    .menu-category {
+        color: #B38C35;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .menu-name {
+        color: #003C32;
+        font-size: 19px;
+        font-weight: 800;
+        margin: 9px 0;
+    }
+
+    .menu-description {
+        color: #777F7B;
+        font-size: 14px;
+        min-height: 45px;
+    }
+
+    .menu-price {
+        color: #B38C35;
+        font-size: 21px;
+        font-weight: 800;
+        margin-top: 15px;
+    }
+
+    .featured-label {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: #D4AF55;
+        color: #003C32;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 800;
+    }
+
+    .empty-menu {
+        background: white;
+        padding: 55px 20px;
+        border-radius: 14px;
+        text-align: center;
+        color: #777F7B;
+    }
+
+    @@media (max-width: 576px) {
+        .menu-banner h1 {
+            font-size: 27px;
+        }
+
+        .menu-image {
+            height: 200px;
+        }
+    }
+</style>
+
+<div class="menu-page">
+
+    <section class="menu-banner">
+        <h1>TUAN BAO <span class="gold-text">PALACE</span></h1>
+        <h2 class="gold-text">THỰC ĐƠN NHÀ HÀNG</h2>
+        <p>Khám phá hương vị tinh tế trong từng món ăn</p>
+    </section>
+
+    <div class="menu-container">
+
+        <div class="menu-filter">
+            <form asp-controller="Menu"
+                  asp-action="Index"
+                  method="get">
+
+                <div class="row g-3 align-items-end">
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">
+                            Tìm kiếm món ăn
+                        </label>
+                        <input type="text"
+                               name="search"
+                               value="@ViewBag.Search"
+                               class="form-control"
+                               placeholder="Nhập tên món ăn..." />
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">
+                            Danh mục món ăn
+                        </label>
+
+                        <select name="category"
+                                class="form-select">
+
+                            <option value="">Tất cả danh mục</option>
+
+                            @foreach (var item in categories)
+                            {
+                                if (ViewBag.SelectedCategory == item)
+                                {
+                                    <option value="@item" selected>
+                                        @item
+                                    </option>
+                                }
+                                else
+                                {
+                                    <option value="@item">
+                                        @item
+                                    </option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-md-2">
+                        <button type="submit"
+                                class="btn btn-gold w-100">
+                            Tìm kiếm
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+
+        <div class="d-flex justify-content-between
+                    align-items-center mb-4 flex-wrap gap-2">
+
+            <h3 class="fw-bold mb-0" style="color:#003C32">
+                Khám phá thực đơn
+            </h3>
+
+            <a asp-controller="Menu"
+               asp-action="Index"
+               class="text-decoration-none fw-bold"
+               style="color:#B38C35">
+                Xem tất cả món ăn
+            </a>
+        </div>
+
+        @if (Model.Any())
+        {
+            <div class="row g-4">
+
+                @foreach (var item in Model)
+                {
+                    <div class="col-lg-4 col-md-6">
+
+                        <div class="menu-card">
+
+                            @if (item.IsFeatured)
+                            {
+                                <span class="featured-label">
+                                    ★ MÓN NỔI BẬT
+                                </span>
+                            }
+
+                            @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl"
+                                     class="menu-image"
+                                     alt="@item.Name"
+                                     onerror="this.onerror=null;this.src='/images/no-image.png';" />
+                            }
+                            else
+                            {
+                                <img src="/images/no-image.png"
+                                     class="menu-image"
+                                     alt="Chưa có hình ảnh" />
+                            }
+
+                            <div class="menu-content">
+
+                                <div class="menu-category">
+                                    @(item.Category ?? "Món ăn")
+                                </div>
+
+                                <h4 class="menu-name">
+                                    @item.Name
+                                </h4>
+
+                                <p class="menu-description">
+                                    @(string.IsNullOrWhiteSpace(item.Description)
+                                        ? "Món ăn hấp dẫn tại Tuấn Bảo Palace."
+                                        : item.Description)
+                                </p>
+
+                                <div class="menu-price">
+                                    @item.Price.ToString("N0") VNĐ
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="empty-menu">
+                <h4 class="fw-bold">Chưa tìm thấy món ăn</h4>
+                <p>Vui lòng thử từ khóa hoặc danh mục khác.</p>
+
+                <a asp-controller="Menu"
+                   asp-action="Index"
+                   class="btn btn-gold">
+                    Xem tất cả món ăn
+                </a>
+            </div>
+        }
+
+    </div>
+</div>

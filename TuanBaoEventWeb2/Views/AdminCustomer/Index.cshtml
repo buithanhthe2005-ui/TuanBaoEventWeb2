@@ -1,0 +1,503 @@
+﻿
+@model TuanBaoEventWeb2.ViewModels.AdminCustomerViewModel
+
+@{
+    ViewData["Title"] = "Quản lý khách hàng";
+}
+
+<style>
+    .customer-page {
+        color: #252B29;
+    }
+
+    .page-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .page-heading h2 {
+        color: #003C32;
+        font-weight: 800;
+        margin-bottom: 6px;
+    }
+
+    .page-heading p {
+        color: #777F7B;
+        margin: 0;
+    }
+
+    .customer-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+
+    .stat-card {
+        background: #fff;
+        border: 1px solid #e8e5dc;
+        border-radius: 14px;
+        padding: 22px;
+        box-shadow: 0 4px 15px rgba(0, 60, 50, 0.04);
+    }
+
+    .stat-label {
+        color: #777F7B;
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .stat-number {
+        color: #003C32;
+        font-size: 30px;
+        font-weight: 800;
+    }
+
+    .stat-card.active .stat-number {
+        color: #16845B;
+    }
+
+    .stat-card.inactive .stat-number {
+        color: #bd5b4d;
+    }
+
+    .customer-panel {
+        background: #fff;
+        border: 1px solid #e8e5dc;
+        border-radius: 14px;
+        padding: 22px;
+        box-shadow: 0 4px 15px rgba(0, 60, 50, 0.04);
+    }
+
+    .panel-title {
+        color: #003C32;
+        font-weight: 750;
+        font-size: 19px;
+        margin-bottom: 18px;
+    }
+
+    .filter-form {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+    }
+
+    .filter-form input,
+    .filter-form select {
+        min-height: 43px;
+        border: 1px solid #dcded9;
+        border-radius: 8px;
+        padding: 8px 12px;
+        outline: none;
+    }
+
+    .filter-form input {
+        flex: 1;
+        min-width: 220px;
+    }
+
+    .filter-form input:focus,
+    .filter-form select:focus {
+        border-color: #D4AF55;
+        box-shadow: 0 0 0 3px rgba(212, 175, 85, 0.13);
+    }
+
+    .btn-search {
+        background: #003C32;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 9px 20px;
+        font-weight: 600;
+    }
+
+    .btn-search:hover {
+        background: #14594B;
+        color: #fff;
+    }
+
+    .btn-reset {
+        background: #f7f5ef;
+        color: #003C32;
+        border: 1px solid #e3dfd3;
+        border-radius: 8px;
+        padding: 9px 17px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .btn-reset:hover {
+        background: #eee9dc;
+        color: #003C32;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .customer-table {
+        width: 100%;
+        min-width: 850px;
+        border-collapse: collapse;
+    }
+
+    .customer-table thead th {
+        background: #003C32;
+        color: #fff;
+        padding: 14px 12px;
+        font-size: 13px;
+        white-space: nowrap;
+        font-weight: 650;
+    }
+
+    .customer-table thead th:first-child {
+        border-radius: 8px 0 0 0;
+    }
+
+    .customer-table thead th:last-child {
+        border-radius: 0 8px 0 0;
+    }
+
+    .customer-table tbody td {
+        padding: 15px 12px;
+        border-bottom: 1px solid #eeece5;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+    .customer-table tbody tr:hover {
+        background: #faf9f5;
+    }
+
+    .customer-name {
+        color: #003C32;
+        font-weight: 700;
+    }
+
+    .customer-email {
+        color: #777F7B;
+        font-size: 13px;
+    }
+
+    .status-pill {
+        display: inline-block;
+        padding: 6px 11px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .status-active {
+        background: #e5f4ec;
+        color: #16845B;
+    }
+
+    .status-inactive {
+        background: #fbe9e6;
+        color: #bd5b4d;
+    }
+
+    .booking-count {
+        display: inline-block;
+        min-width: 30px;
+        text-align: center;
+        background: #f7f1df;
+        color: #92702d;
+        border-radius: 7px;
+        padding: 5px 9px;
+        font-weight: 700;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 45px 15px;
+        color: #777F7B;
+    }
+
+    .empty-state strong {
+        display: block;
+        color: #003C32;
+        font-size: 17px;
+        margin-bottom: 6px;
+    }
+
+    @@media (max-width: 768px) {
+        .customer-stats {
+            grid-template-columns: 1fr;
+        }
+
+        .customer-panel {
+            padding: 15px;
+        }
+
+        .filter-form {
+            flex-direction: column;
+        }
+
+        .filter-form input,
+        .filter-form select,
+        .filter-form button,
+        .filter-form a {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="customer-page">
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show"
+             role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show"
+             role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="page-heading">
+        <div>
+            <h2>Quản lý khách hàng</h2>
+            <p>Theo dõi thông tin và hoạt động của khách hàng Tuấn Bảo Palace</p>
+        </div>
+    </div>
+
+    <!-- THỐNG KÊ -->
+    <div class="customer-stats">
+
+        <div class="stat-card">
+            <div class="stat-label">Tổng số khách hàng</div>
+            <div class="stat-number">@Model.TotalCustomers</div>
+        </div>
+
+        <div class="stat-card active">
+            <div class="stat-label">Tài khoản đang hoạt động</div>
+            <div class="stat-number">@Model.ActiveCustomers</div>
+        </div>
+
+        <div class="stat-card inactive">
+            <div class="stat-label">Tài khoản đã khóa</div>
+            <div class="stat-number">@Model.InactiveCustomers</div>
+        </div>
+
+    </div>
+
+    <!-- DANH SÁCH KHÁCH HÀNG -->
+    <div class="customer-panel">
+
+        <div class="panel-title">Danh sách khách hàng</div>
+
+        <!-- TÌM KIẾM VÀ LỌC -->
+        <form asp-controller="AdminCustomer"
+              asp-action="Index"
+              method="get"
+              class="filter-form">
+
+            <input type="text"
+                   name="search"
+                   value="@Model.Search"
+                   placeholder="Nhập tên, email hoặc số điện thoại..." />
+
+            <select name="status">
+                <option value="">Tất cả trạng thái</option>
+
+                @if (Model.Status == "active")
+                {
+                    <option value="active" selected>Đang hoạt động</option>
+                }
+                else
+                {
+                    <option value="active">Đang hoạt động</option>
+                }
+
+                @if (Model.Status == "inactive")
+                {
+                    <option value="inactive" selected>Đã khóa</option>
+                }
+                else
+                {
+                    <option value="inactive">Đã khóa</option>
+                }
+            </select>
+
+            <button type="submit" class="btn-search">
+                Tìm kiếm
+            </button>
+
+            <a asp-controller="AdminCustomer"
+               asp-action="Index"
+               class="btn-reset">
+                Làm mới
+            </a>
+
+        </form>
+
+        <!-- BẢNG DỮ LIỆU -->
+        <div class="table-responsive">
+
+            <table class="customer-table">
+
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Họ và tên</th>
+                        <th>Email</th>
+                        <th>Số điện thoại</th>
+                        <th>Ngày đăng ký</th>
+                        <th>Lượt đặt sự kiện</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    @if (Model.Customers != null && Model.Customers.Any())
+                    {
+                        var index = 1;
+
+                        foreach (var customer in Model.Customers)
+                        {
+                            <tr>
+                                <td>@index</td>
+
+                                <td>
+                                    <div class="customer-name">
+                                        @customer.FullName
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <div class="customer-email">
+                                        @customer.Email
+                                    </div>
+                                </td>
+
+                                <td>@(string.IsNullOrWhiteSpace(customer.Phone) ? "Chưa cập nhật" : customer.Phone)</td>
+
+                                <td>
+                                    @customer.CreatedAt.ToString("dd/MM/yyyy")
+                                </td>
+
+                                <td>
+                                    <span class="booking-count">
+                                        @customer.BookingCount
+                                    </span>
+                                </td>
+
+                                <td>
+                                    @if (customer.IsActive)
+                                    {
+                                        <span class="status-pill status-active">
+                                            Đang hoạt động
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="status-pill status-inactive">
+                                            Đã khóa
+                                        </span>
+                                    }
+                                </td>
+                                <td>
+                                    <td>
+                                        <div class="d-flex flex-wrap gap-2">
+
+                                            <a asp-controller="AdminCustomer"
+                                               asp-action="Details"
+                                               asp-route-id="@customer.Id"
+                                               class="btn btn-sm"
+                                               style="background:#D4AF55;color:#003C32;font-weight:600;">
+                                                Xem chi tiết
+                                            </a>
+
+                                            <form asp-controller="AdminCustomer"
+                                                  asp-action="ToggleStatus"
+                                                  method="post"
+                                                  onsubmit="return confirm('Bạn có chắc chắn muốn thay đổi trạng thái tài khoản khách hàng này?');">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <input type="hidden"
+                                                       name="id"
+                                                       value="@customer.Id" />
+
+                                                <input type="hidden"
+                                                       name="search"
+                                                       value="@Model.Search" />
+
+                                                <input type="hidden"
+                                                       name="status"
+                                                       value="@Model.Status" />
+
+                                                @if (customer.IsActive)
+                                                {
+                                                    <button type="submit"
+                                                            class="btn btn-sm btn-danger">
+                                                        Khóa tài khoản
+                                                    </button>
+                                                }
+                                                else
+                                                {
+                                                    <button type="submit"
+                                                            class="btn btn-sm btn-success">
+                                                        Mở khóa
+                                                    </button>
+                                                }
+
+                                            </form>
+
+                                        </div>
+                                    </td>
+
+                            </tr>
+
+                            index++;
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8">
+                                <div class="empty-state">
+                                    <strong>Không tìm thấy khách hàng</strong>
+                                    Không có dữ liệu phù hợp với nội dung tìm kiếm.
+                                </div>
+                            </td>
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="mt-3 text-muted" style="font-size: 13px;">
+            Đang hiển thị @Model.Customers.Count khách hàng.
+        </div>
+
+    </div>
+
+</div>

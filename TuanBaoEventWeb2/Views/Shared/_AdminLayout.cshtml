@@ -1,0 +1,286 @@
+﻿
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TUAN BAO PALACE ADMIN</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <style>
+        * { box-sizing: border-box; }
+
+        :root {
+            --emerald: #003C32;
+            --emerald-light: #14594B;
+            --gold: #D4AF55;
+            --gold-dark: #A77D27;
+            --page: #F5F6F3;
+            --text: #252B29;
+            --muted: #777F7B;
+            --border: #E8EAE4;
+        }
+
+        body {
+            margin: 0;
+            background: var(--page);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .admin-shell { min-height: 100vh; }
+
+        .admin-sidebar {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 255px;
+            background: var(--emerald);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        .admin-brand {
+            padding: 29px 23px 25px;
+            border-bottom: 1px solid rgba(255,255,255,.12);
+        }
+
+        .admin-brand h2 {
+            color: var(--gold);
+            font-size: 16px;
+            letter-spacing: 1.7px;
+            margin: 0;
+            font-weight: 800;
+        }
+
+        .admin-brand span {
+            display: block;
+            color: rgba(255,255,255,.55);
+            font-size: 9px;
+            letter-spacing: 1.5px;
+            margin-top: 7px;
+        }
+
+        .sidebar-section {
+            color: rgba(255,255,255,.4);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            padding: 28px 23px 12px;
+        }
+
+        .sidebar-nav { padding: 0 12px; }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            min-height: 46px;
+            padding: 0 13px;
+            margin-bottom: 5px;
+            color: rgba(255,255,255,.73);
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: rgba(212,175,85,.15);
+            color: #E6C875;
+        }
+
+        .sidebar-icon {
+            width: 21px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding: 17px 12px 22px;
+            border-top: 1px solid rgba(255,255,255,.12);
+        }
+
+        .admin-main {
+            margin-left: 255px;
+            min-height: 100vh;
+        }
+
+        .admin-topbar {
+            height: 72px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .topbar-title {
+            color: var(--emerald);
+            font-weight: 700;
+            font-size: 13px;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            color: #68716B;
+        }
+
+        .topbar-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: #F2E9D3;
+            color: var(--gold-dark);
+            font-weight: 800;
+        }
+
+        .admin-content { padding: 30px 32px; }
+
+        .admin-logout {
+            width: 100%;
+            min-height: 43px;
+            border: 1px solid rgba(212,175,85,.35);
+            background: transparent;
+            color: #E6C875;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .admin-logout:hover { background: rgba(212,175,85,.12); }
+
+        @@media (max-width: 850px) {
+            .admin-sidebar { width: 75px; }
+            .admin-brand { padding: 22px 8px; text-align: center; }
+            .admin-brand h2 { font-size: 10px; letter-spacing: 0; }
+            .admin-brand span,
+            .sidebar-section,
+            .sidebar-link .sidebar-text,
+            .logout-text { display: none; }
+            .sidebar-nav { padding: 0 9px; }
+            .sidebar-link { justify-content: center; padding: 0; }
+            .sidebar-icon { font-size: 19px; }
+            .sidebar-bottom { padding: 12px 9px; }
+            .admin-main { margin-left: 75px; }
+            .admin-topbar { padding: 0 17px; }
+            .admin-content { padding: 22px 15px; }
+        }
+
+        @@media (max-width: 480px) {
+            .topbar-title { font-size: 11px; }
+            .topbar-right { font-size: 10px; }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="admin-shell">
+        <aside class="admin-sidebar">
+            <div class="admin-brand">
+                <h2>TUAN BAO PALACE</h2>
+                <span>EVENT MANAGEMENT SYSTEM</span>
+            </div>
+
+            <div class="sidebar-section">TỔNG QUAN</div>
+            <nav class="sidebar-nav">
+                <a asp-controller="Admin" asp-action="Index" class="sidebar-link">
+                    <span class="sidebar-icon">▦</span>
+                    <span class="sidebar-text">Dashboard</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-section">QUẢN LÝ HỆ THỐNG</div>
+            <nav class="sidebar-nav">
+                <a asp-controller="AdminEvent" asp-action="Index" class="sidebar-link">
+                    <span class="sidebar-icon">✦</span>
+                    <span class="sidebar-text">Quản lý sự kiện</span>
+                </a>
+
+                <a asp-controller="AdminBooking" asp-action="Index" class="sidebar-link">
+                    <span class="sidebar-icon">▤</span>
+                    <span class="sidebar-text">Quản lý đăng ký</span>
+                </a>
+                       
+<a asp-controller="AdminCustomer"
+   asp-action="Index"
+   class="sidebar-link">
+   <span class="sidebar-icon">👥</span>
+   <span class="sidebar-text">Quản lý khách hàng</span>
+</a>
+
+  <a asp-controller="AdminMenu"
+   asp-action="Index"
+   class="sidebar-link">
+                    <span class="sidebar-icon">☷</span>
+                    <span class="sidebar-text">Quản lý thực đơn</span>
+                </a>
+            </nav>
+
+<a asp-controller="AdminReport"
+   asp-action="Index"
+   class="sidebar-link">
+                    <span class="sidebar-icon">📊</span>
+                    <span class="sidebar-text">Báo cáo thống kê</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-section">ĐIỀU HƯỚNG</div>
+            <nav class="sidebar-nav">
+                <a href="/" target="_blank" class="sidebar-link">
+                    <span class="sidebar-icon">⌂</span>
+                    <span class="sidebar-text">Trang khách hàng</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <form asp-controller="AdminAccount" asp-action="Logout" method="post">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="admin-logout">
+                        <span>↪</span>
+                        <span class="logout-text"> ĐĂNG XUẤT</span>
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        <div class="admin-main">
+            <header class="admin-topbar">
+                <div class="topbar-title">@ViewData["Title"]</div>
+                <div class="topbar-right">
+                    <div class="topbar-avatar">A</div>
+                    <span>Quản trị viên</span>
+                </div>
+            </header>
+
+            <main class="admin-content">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

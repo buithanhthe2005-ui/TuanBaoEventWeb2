@@ -1,0 +1,51 @@
+﻿@{
+    ViewData["Title"] = "Xác thực email";
+}
+
+<section class="section-padding">
+    <div class="container">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+
+                <div class="luxury-card text-center p-5">
+
+                    <div style="font-size:60px;color:#D4AF55;">
+                        ✉
+                    </div>
+
+                    <h2 class="section-title mt-3">
+                        Kiểm tra hộp thư email
+                    </h2>
+
+                    <p class="text-secondary">
+                        Tài khoản của bạn đã được tạo.
+                        Chúng tôi đã gửi liên kết xác thực email.
+                        Hãy mở hộp thư và nhấn nút xác thực
+                        để hoàn tất đăng ký.
+                    </p>
+
+                    @if (TempData["EmailError"] != null)
+                    {
+                        <div class="alert alert-warning">
+                            @TempData["EmailError"]
+                        </div>
+                    }
+
+                    <p class="text-secondary small">
+                        Nếu chưa thấy email, hãy kiểm tra cả thư mục Spam.
+                    </p>
+
+                    <a asp-controller="Account"
+                       asp-action="Login"
+                       class="btn btn-gold mt-3">
+                        ĐĂNG NHẬP
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>

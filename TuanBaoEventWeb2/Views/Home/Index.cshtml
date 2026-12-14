@@ -1,0 +1,231 @@
+﻿
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<section class="container-fluid px-0">
+
+    <div class="position-relative overflow-hidden"
+         style="background: linear-gradient(90deg, rgba(0,40,33,.96), rgba(0,60,50,.65)), url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1800') center/cover; min-height: 580px;">
+
+        <div class="container d-flex align-items-center"
+             style="min-height: 580px;">
+
+            <div class="col-lg-8 text-white">
+
+                <div class="mb-3"
+                     style="color: #D4AF55; letter-spacing: 4px;">
+                    TUAN BAO PALACE
+                </div>
+
+                <h1 class="display-3 fw-bold"
+                    style="font-family: Georgia, serif;">
+                    Kiến tạo sự kiện
+                    <br />
+                    đáng nhớ
+                </h1>
+
+                <div class="gold-line"></div>
+
+                <p class="fs-5 mb-4">
+                    Không gian sang trọng – Ẩm thực tinh tế –
+                    Dịch vụ tổ chức sự kiện chuyên nghiệp.
+                </p>
+
+                <a asp-controller="Event"
+                   asp-action="Index"
+                   class="btn btn-gold me-2">
+                    KHÁM PHÁ SỰ KIỆN
+                </a>
+
+                <a asp-controller="Booking"
+                   asp-action="Create"
+                   class="btn btn-outline-gold">
+                    ĐẶT TIỆC NGAY
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+</section>
+
+<section class="section-padding">
+    <div class="container text-center">
+
+        <div style="color: #B38C35; letter-spacing: 3px;">
+            CHÀO MỪNG ĐẾN VỚI
+        </div>
+
+        <h2 class="section-title mt-2">
+            Tuan Bao Palace
+        </h2>
+
+        <p class="section-subtitle">
+            Nơi mỗi sự kiện được chăm chút tỉ mỉ,
+            mỗi khoảnh khắc trở thành kỷ niệm đáng nhớ.
+            Chúng tôi mang đến không gian tổ chức tiệc
+            đẳng cấp cùng dịch vụ tận tâm.
+        </p>
+
+        <a asp-controller="Home"
+           asp-action="About"
+           class="btn btn-outline-dark px-4 py-2">
+            TÌM HIỂU THÊM
+        </a>
+
+    </div>
+</section>
+
+<section class="section-padding bg-white">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <div style="color: #B38C35; letter-spacing: 3px;">
+                KHÁM PHÁ DỊCH VỤ
+            </div>
+
+            <h2 class="section-title mt-2">
+                Sự kiện nổi bật
+            </h2>
+
+            <p class="section-subtitle">
+                Những không gian sự kiện được thiết kế
+                phù hợp với từng dấu mốc quan trọng.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="luxury-card h-100">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=900"
+                         class="w-100"
+                         style="height: 230px; object-fit: cover;"
+                         alt="Tiệc cưới" />
+
+                    <div class="luxury-card-body">
+                        <h4 style="color: #003C32;">
+                            Tiệc cưới
+                        </h4>
+
+                        <p class="text-secondary">
+                            Không gian lãng mạn, sang trọng
+                            cho ngày trọng đại.
+                        </p>
+
+                        <a asp-controller="Event"
+                           asp-action="Index"
+                           class="fw-bold"
+                           style="color: #B38C35;">
+                            Khám phá thêm →
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="luxury-card h-100">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=900"
+                         class="w-100"
+                         style="height: 230px; object-fit: cover;"
+                         alt="Hội nghị" />
+
+                    <div class="luxury-card-body">
+                        <h4 style="color: #003C32;">
+                            Hội nghị
+                        </h4>
+
+                        <p class="text-secondary">
+                            Không gian chuyên nghiệp cho
+                            các chương trình doanh nghiệp.
+                        </p>
+
+                        <a asp-controller="Event"
+                           asp-action="Index"
+                           class="fw-bold"
+                           style="color: #B38C35;">
+                            Khám phá thêm →
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="luxury-card h-100">
+                    <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=900"
+                         class="w-100"
+                         style="height: 230px; object-fit: cover;"
+                         alt="Tiệc sinh nhật" />
+
+                    <div class="luxury-card-body">
+                        <h4 style="color: #003C32;">
+                            Tiệc sinh nhật
+                        </h4>
+
+                        <p class="text-secondary">
+                            Lưu giữ những khoảnh khắc
+                            vui vẻ bên gia đình và bạn bè.
+                        </p>
+
+                        <a asp-controller="Event"
+                           asp-action="Index"
+                           class="fw-bold"
+                           style="color: #B38C35;">
+                            Khám phá thêm →
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section-padding">
+    <div class="container text-center">
+
+        <div style="color: #B38C35; letter-spacing: 3px;">
+            TRẢI NGHIỆM ẨM THỰC
+        </div>
+
+        <h2 class="section-title mt-2">
+            Tinh hoa thực đơn
+        </h2>
+
+        <p class="section-subtitle">
+            Thực đơn đa dạng, nguyên liệu được chọn lọc
+            và trình bày tinh tế cho từng bữa tiệc.
+        </p>
+
+        <a asp-controller="Menu"
+           asp-action="Index"
+           class="btn btn-gold">
+            XEM THỰC ĐƠN
+        </a>
+
+    </div>
+</section>
+
+<section class="py-5"
+         style="background: #003C32;">
+
+    <div class="container text-center text-white">
+
+        <h2 style="font-family: Georgia, serif;">
+            Cùng chúng tôi tạo nên sự kiện đáng nhớ
+        </h2>
+
+        <p class="my-3">
+            Liên hệ với Tuấn Bảo Palace để được tư vấn.
+        </p>
+
+        <a asp-controller="Booking"
+           asp-action="Create"
+           class="btn btn-gold">
+            BẮT ĐẦU ĐĂNG KÝ
+        </a>
+
+    </div>
+
+</section>

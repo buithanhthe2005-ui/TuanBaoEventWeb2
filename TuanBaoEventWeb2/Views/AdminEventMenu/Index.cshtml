@@ -1,0 +1,296 @@
+﻿@model TuanBaoEventWeb2.ViewModels.EventMenuManagementViewModel
+
+@{
+    ViewData["Title"] = "Quản lý thực đơn sự kiện";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    .event-menu-page {
+        padding: 25px;
+        color: #252B29;
+    }
+
+    .event-menu-header {
+        background: linear-gradient(135deg, #003C32, #14594B);
+        color: white;
+        padding: 28px;
+        border-radius: 14px;
+        border-bottom: 4px solid #D4AF55;
+        margin-bottom: 25px;
+    }
+
+    .event-menu-header h2 {
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .event-menu-header p {
+        color: #E8E3D5;
+        margin: 0;
+    }
+
+    .event-menu-card {
+        background: white;
+        border: 1px solid #E9E6DC;
+        border-radius: 12px;
+        overflow: hidden;
+        height: 100%;
+        transition: .2s;
+    }
+
+    .event-menu-card:hover {
+        box-shadow: 0 5px 18px rgba(0,0,0,.09);
+        transform: translateY(-3px);
+    }
+
+    .event-menu-card.selected {
+        border: 2px solid #D4AF55;
+    }
+
+    .event-menu-image {
+        width: 100%;
+        height: 175px;
+        object-fit: cover;
+        background: #F1F1F1;
+    }
+
+    .event-menu-body {
+        padding: 15px;
+    }
+
+    .event-menu-name {
+        color: #003C32;
+        font-size: 17px;
+        font-weight: 800;
+        margin: 8px 0;
+    }
+
+    .event-menu-price {
+        color: #B38C35;
+        font-weight: 800;
+        font-size: 18px;
+    }
+
+    .event-menu-category {
+        color: #777F7B;
+        font-size: 13px;
+    }
+
+    .menu-select {
+        accent-color: #14594B;
+        width: 19px;
+        height: 19px;
+        cursor: pointer;
+    }
+
+    .btn-menu-save {
+        background: #D4AF55;
+        color: #003C32;
+        border: none;
+        padding: 11px 25px;
+        border-radius: 8px;
+        font-weight: 800;
+    }
+
+    .btn-menu-save:hover {
+        background: #B38C35;
+        color: white;
+    }
+
+    .menu-status {
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    @@media (max-width: 768px) {
+        .event-menu-page {
+            padding: 12px;
+        }
+    }
+</style>
+
+<div class="event-menu-page">
+
+    <div class="event-menu-header">
+        <h2>QUẢN LÝ THỰC ĐƠN SỰ KIỆN</h2>
+        <p>
+            Sự kiện:
+            <strong>@Model.EventName</strong>
+        </p>
+        <p class="mt-2">
+            Lựa chọn các món ăn phù hợp cho sự kiện này.
+        </p>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <form asp-controller="AdminEventMenu"
+          asp-action="Save"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden"
+               name="eventId"
+               value="@Model.EventId" />
+
+        <div class="d-flex justify-content-between
+            align-items-center flex-wrap gap-3 mb-4">
+
+            <div>
+                <h4 class="fw-bold mb-1" style="color:#003C32">
+                    Danh sách món ăn
+                </h4>
+                <span class="text-muted">
+                    Đánh dấu vào những món muốn sử dụng.
+                </span>
+            </div>
+
+            <button type="submit" class="btn-menu-save">
+                LƯU THỰC ĐƠN
+            </button>
+        </div>
+
+        @if (Model.Menus.Any())
+        {
+            <div class="row g-4">
+
+                @foreach (var item in Model.Menus)
+                {
+                    <div class="col-xl-3 col-lg-4 col-md-6">
+
+                        <div class="event-menu-card
+                            @(item.IsSelected ? "selected" : "")">
+
+                            @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                            {
+                                <img src="@item.ImageUrl"
+                                     class="event-menu-image"
+                                     alt="@item.Name" />
+                            }
+                            else
+                            {
+                                <div class="event-menu-image
+                                    d-flex align-items-center
+                                    justify-content-center">
+                                    <span class="text-muted">
+                                        Chưa có hình ảnh
+                                    </span>
+                                </div>
+                            }
+
+                            <div class="event-menu-body">
+
+                                <div class="d-flex justify-content-between
+                                    align-items-center">
+
+                                    <span class="event-menu-category">
+                                        @(item.Category ?? "Chưa phân loại")
+                                    </span>
+
+                                    @if (item.IsFeatured)
+                                    {
+                                        <span class="badge"
+                                              style="background:#D4AF55;color:#003C32">
+                                            NỔI BẬT
+                                        </span>
+                                    }
+
+                                </div>
+
+                                <h5 class="event-menu-name">
+                                    @item.Name
+                                </h5>
+
+                                <div class="event-menu-price mb-3">
+                                    @item.Price.ToString("N0") VNĐ
+                                </div>
+
+                                <div class="d-flex justify-content-between
+                                    align-items-center">
+
+                                    @if (item.IsAvailable)
+                                    {
+                                        <span class="menu-status text-success">
+                                            CÒN PHỤC VỤ
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="menu-status text-danger">
+                                            HẾT PHỤC VỤ
+                                        </span>
+                                    }
+
+                                    <label class="d-flex align-items-center gap-2">
+                                        <input type="checkbox"
+                                               class="menu-select"
+                                               name="selectedMenuIds"
+                                               value="@item.Id"
+                                               checked="@item.IsSelected"
+                                               disabled="@(!item.IsAvailable)" />
+
+                                        <span class="fw-bold small">
+                                            Chọn
+                                        </span>
+                                    </label>
+
+                                </div>
+
+                                @if (!item.IsAvailable && item.IsSelected)
+                                {
+                                    <div class="small text-warning mt-2">
+                                        Món đã hết phục vụ nhưng vẫn
+                                        được giữ trong thực đơn đã lưu.
+                                    </div>
+                                }
+
+                            </div>
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning">
+                Chưa có món ăn nào trong hệ thống.
+                Hãy thêm món ăn tại trang Quản lý thực đơn.
+            </div>
+        }
+
+        <div class="text-end mt-4">
+            <button type="submit" class="btn-menu-save">
+                LƯU THỰC ĐƠN
+            </button>
+        </div>
+
+    </form>
+
+    <div class="mt-4">
+        <a asp-controller="AdminEvent"
+           asp-action="Index"
+           class="text-decoration-none fw-bold"
+           style="color:#14594B">
+            ← Quay lại danh sách sự kiện
+        </a>
+    </div>
+
+</div>

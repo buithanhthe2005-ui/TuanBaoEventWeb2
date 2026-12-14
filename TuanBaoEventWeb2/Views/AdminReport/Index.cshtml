@@ -1,0 +1,1191 @@
+﻿
+@model TuanBaoEventWeb2.ViewModels.AdminReportViewModel
+
+@{
+    ViewData["Title"] = "Báo cáo quản trị";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    .report-heading {
+        margin-bottom: 28px;
+    }
+
+    .report-eyebrow {
+        color: #A77D27;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        margin-bottom: 9px;
+    }
+
+    .report-heading h1 {
+        color: #003C32;
+        font-family: 'Playfair Display', serif;
+        font-size: 30px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .report-heading p {
+        color: #777F7B;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .report-date {
+        color: #777F7B;
+        font-size: 11px;
+        margin-top: 10px;
+    }
+
+    .report-stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+
+    .report-card {
+        background: #FFFFFF;
+        border: 1px solid #E9EAE5;
+        border-radius: 12px;
+        padding: 21px;
+        min-width: 0;
+        box-shadow: 0 3px 12px rgba(0, 60, 50, 0.04);
+        transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .report-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 22px rgba(0, 60, 50, 0.08);
+    }
+
+    .report-card-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .report-card-label {
+        color: #777F7B;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .4px;
+    }
+
+    .report-card-icon {
+        width: 39px;
+        height: 39px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #F7F5EF;
+        color: #B38C35;
+        font-size: 17px;
+        flex-shrink: 0;
+    }
+
+    .report-card-value {
+        color: #003C32;
+        font-size: 27px;
+        font-weight: 800;
+        margin-top: 18px;
+        overflow-wrap: anywhere;
+    }
+
+    .report-card-description {
+        color: #999F9A;
+        font-size: 10px;
+        margin-top: 6px;
+    }
+
+    .report-card.revenue {
+        border-left: 4px solid #D4AF55;
+    }
+
+    .report-card.revenue .report-card-value {
+        color: #14594B;
+        font-size: 22px;
+    }
+
+    .report-section {
+        background: #FFFFFF;
+        border: 1px solid #E9EAE5;
+        border-radius: 12px;
+        padding: 23px;
+        margin-bottom: 23px;
+        box-shadow: 0 3px 12px rgba(0, 60, 50, 0.035);
+    }
+
+    /* BỘ LỌC BÁO CÁO */
+.report-filter {
+    background: #FFFFFF;
+    border: 1px solid #E9EAE5;
+    border-radius: 12px;
+    padding: 23px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px rgba(0, 60, 50, 0.035);
+}
+
+.report-filter h2 {
+    color: #003C32;
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.report-filter-description {
+    color: #777F7B;
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+.report-filter-form {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto auto;
+    gap: 15px;
+    align-items: end;
+}
+
+
+.report-filter-group label {
+    display: block;
+    color: #555D57;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.report-filter-group input {
+    width: 100%;
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid #DDE2DA;
+    border-radius: 7px;
+    outline: none;
+    color: #252B29;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.report-filter-group select {
+    width: 100%;
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid #DDE2DA;
+    border-radius: 7px;
+    outline: none;
+    color: #252B29;
+    background: #FFFFFF;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.report-filter-group select:focus {
+    border-color: #D4AF55;
+    box-shadow: 0 0 0 3px rgba(212, 175, 85, .12);
+}
+
+.report-filter-group input:focus {
+    border-color: #D4AF55;
+    box-shadow: 0 0 0 3px rgba(212, 175, 85, .12);
+}
+
+.report-filter-button {
+    height: 43px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 7px;
+    background: #003C32;
+    color: #FFFFFF;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.report-filter-button:hover {
+    background: #14594B;
+}
+
+.report-reset-button {
+    height: 43px;
+    padding: 0 17px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #D4AF55;
+    border-radius: 7px;
+    color: #A77D27;
+    background: #FFFFFF;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.report-reset-button:hover {
+    background: #F7F5EF;
+    color: #003C32;
+}
+
+.report-filter-error {
+    background: #FFF1F0;
+    border: 1px solid #F0C5C1;
+    border-left: 4px solid #C3473E;
+    border-radius: 7px;
+    padding: 12px 15px;
+    margin-bottom: 17px;
+    color: #A52E27;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+    .report-section h2 {
+        color: #003C32;
+        font-size: 17px;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .report-section-description {
+        color: #777F7B;
+        font-size: 11px;
+        margin-bottom: 20px;
+    }
+
+    .report-status-list {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .report-status-item {
+        background: #FAFAF7;
+        border: 1px solid #EEEEEA;
+        border-radius: 10px;
+        padding: 18px;
+    }
+
+    .report-status-item span {
+        color: #777F7B;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .report-status-item strong {
+        display: block;
+        color: #003C32;
+        font-size: 24px;
+        margin-top: 9px;
+    }
+
+    .report-status-item.pending {
+        border-top: 3px solid #D4AF55;
+    }
+
+    .report-status-item.confirmed {
+        border-top: 3px solid #15966A;
+    }
+
+    .report-status-item.cancelled {
+        border-top: 3px solid #C3473E;
+    }
+
+    .report-note {
+        background: #F7F5EF;
+        border-left: 4px solid #D4AF55;
+        border-radius: 8px;
+        padding: 17px 19px;
+        color: #555D57;
+        font-size: 11px;
+        line-height: 1.8;
+    }
+
+    .report-note strong {
+        color: #003C32;
+    }
+
+    @@media (max-width: 1050px) {
+        .report-stats {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+    @@media (max-width: 1050px) {
+    .report-filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .report-filter-button,
+    .report-reset-button {
+        width: 100%;
+    }
+}
+    @@media (max-width: 700px) {
+        .report-heading h1 {
+            font-size: 24px;
+        }
+
+        .report-stats {
+            gap: 11px;
+        }
+
+        .report-card {
+            padding: 14px;
+        }
+
+        .report-card-value {
+            font-size: 21px;
+        }
+
+        .report-card.revenue .report-card-value {
+            font-size: 17px;
+        }
+
+        .report-card-label {
+            font-size: 9px;
+        }
+
+        .report-card-icon {
+            width: 32px;
+            height: 32px;
+            font-size: 14px;
+        }
+
+        .report-section {
+            padding: 16px;
+        }
+
+        .report-status-list {
+            grid-template-columns: 1fr;
+        }
+
+        .report-filter {
+    padding: 16px;
+}
+
+.report-filter-form {
+    grid-template-columns: 1fr;
+}
+
+.report-filter-button,
+.report-reset-button {
+    width: 100%;
+}
+    }
+
+    @@media (max-width: 380px) {
+        .report-stats {
+            grid-template-columns: 1fr;
+        }
+    }
+    /* =====================================
+   BÁO CÁO DOANH THU THEO THÁNG
+===================================== */
+
+.report-revenue-panel {
+    background: #ffffff;
+    border: 1px solid #e7e3d8;
+    border-radius: 16px;
+    padding: 25px;
+    margin-top: 25px;
+    box-shadow: 0 5px 20px rgba(0, 60, 50, 0.05);
+}
+
+.report-revenue-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.report-revenue-header h3 {
+    color: #003C32;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.report-revenue-header h3 i {
+    color: #D4AF55;
+    margin-right: 8px;
+}
+
+.report-revenue-header p {
+    color: #777F7B;
+    font-size: 13px;
+    margin: 0;
+}
+
+.report-revenue-chart {
+    position: relative;
+    width: 100%;
+    height: 350px;
+}
+
+.report-revenue-empty {
+    text-align: center;
+    padding: 45px 15px;
+    color: #777F7B;
+}
+
+.report-revenue-empty i {
+    font-size: 42px;
+    color: #D4AF55;
+    margin-bottom: 15px;
+}
+
+.report-revenue-empty h4 {
+    color: #003C32;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.report-revenue-empty p {
+    font-size: 13px;
+}
+
+.report-revenue-note {
+    margin-top: 20px;
+    padding: 13px 15px;
+    background: #F7F5EF;
+    border-left: 4px solid #D4AF55;
+    border-radius: 6px;
+    color: #777F7B;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.report-revenue-note i {
+    color: #A77D27;
+    margin-right: 5px;
+}
+
+@@media (max-width: 768px) {
+    .report-revenue-panel {
+        padding: 16px;
+    }
+
+    .report-revenue-chart {
+        height: 280px;
+    }
+
+    .report-revenue-header h3 {
+        font-size: 17px;
+    }
+}
+/* =====================================
+   NÚT XUẤT EXCEL
+===================================== */
+
+.report-export-area {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 18px;
+    margin-bottom: 20px;
+}
+
+.btn-export-excel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 20px;
+    background: #003C32;
+    color: #ffffff;
+    border: 1px solid #D4AF55;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.btn-export-excel i {
+    color: #D4AF55;
+    font-size: 17px;
+}
+
+.btn-export-excel:hover {
+    background: #14594B;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(0, 60, 50, 0.18);
+}
+
+@@media (max-width: 576px) {
+    .report-export-area {
+        justify-content: stretch;
+    }
+
+    .report-export-area form {
+        width: 100%;
+    }
+
+    .btn-export-excel {
+        width: 100%;
+    }
+}
+    /* =====================================
+       NÚT XUẤT BÁO CÁO DOANH THU
+    ===================================== */
+
+    .btn-export-revenue {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 12px 20px;
+        background: #A77D27;
+        color: #ffffff;
+        border: 1px solid #D4AF55;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.25s ease;
+    }
+
+        .btn-export-revenue i {
+            color: #ffffff;
+            font-size: 17px;
+        }
+
+        .btn-export-revenue:hover {
+            background: #D4AF55;
+            color: #003C32;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 14px rgba(167, 125, 39, 0.2);
+        }
+
+    .report-export-area {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 12px;
+    }
+
+    @@media (max-width: 576px) {
+        .report-export-area form {
+            width: 100%;
+        }
+
+        .btn-export-revenue,
+        .btn-export-excel {
+            width: 100%;
+        }
+    }
+    /* =====================================
+       NÚT XUẤT BÁO CÁO PDF
+    ===================================== */
+
+    .btn-export-pdf {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 12px 20px;
+        background: #A33B32;
+        color: #ffffff;
+        border: 1px solid #D4AF55;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.25s ease;
+    }
+
+        .btn-export-pdf i {
+            color: #ffffff;
+            font-size: 17px;
+        }
+
+        .btn-export-pdf:hover {
+            background: #7F2923;
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 14px rgba(127, 41, 35, 0.2);
+        }
+
+    @@media (max-width: 576px) {
+        .report-export-area form {
+            width: 100%;
+        }
+
+        .btn-export-pdf {
+            width: 100%;
+        }
+    }
+</style>
+
+<section class="report-heading">
+    <div class="report-eyebrow">
+        TUAN BAO PALACE · MANAGEMENT REPORTS
+    </div>
+
+    <h1>Báo cáo quản trị</h1>
+
+    <p>
+        Tổng quan tình hình hoạt động và đăng ký sự kiện
+        của nhà hàng Tuấn Bảo Palace.
+    </p>
+
+    <div class="report-date">
+        <i class="fas fa-clock"></i>
+        Cập nhật lúc:
+        @Model.GeneratedAt.ToString("HH:mm dd/MM/yyyy")
+    </div>
+</section>
+<!-- BỘ LỌC BÁO CÁO THEO NGÀY -->
+<section class="report-filter">
+
+    <h2>
+        <i class="fas fa-filter"></i>
+        Lọc báo cáo theo thời gian
+    </h2>
+
+    <div class="report-filter-description">
+        Chọn khoảng thời gian để thống kê lượt đăng ký
+        và doanh thu dự kiến.
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="report-filter-error">
+            <i class="fas fa-exclamation-circle"></i>
+            @Model.ErrorMessage
+        </div>
+    }
+
+    <form asp-controller="AdminReport"
+          asp-action="Index"
+          method="get"
+          class="report-filter-form">
+
+        <div class="report-filter-group">
+            <label for="startDate">
+                <i class="fas fa-calendar-alt"></i>
+                NGÀY BẮT ĐẦU
+            </label>
+
+            <input type="date"
+                   id="startDate"
+                   name="startDate"
+                   value="@Model.StartDate.ToString("yyyy-MM-dd")"
+                   required />
+        </div>
+
+        <div class="report-filter-group">
+            <label for="endDate">
+                <i class="fas fa-calendar-check"></i>
+                NGÀY KẾT THÚC
+            </label>
+
+            <input type="date"
+                   id="endDate"
+                   name="endDate"
+                   value="@Model.EndDate.ToString("yyyy-MM-dd")"
+                   required />
+        </div>
+        <div class="report-filter-group">
+    <label for="status">
+        <i class="fas fa-tasks"></i>
+        TRẠNG THÁI ĐĂNG KÝ
+    </label>
+
+    <select id="status" name="status">
+
+        <option value=""
+                selected="@(Model.SelectedStatus == "" ? "selected" : null)">
+            Tất cả trạng thái
+        </option>
+
+        <option value="Chờ duyệt"
+                selected="@(Model.SelectedStatus == "Chờ duyệt" ? "selected" : null)">
+            Chờ duyệt
+        </option>
+
+        <option value="Đã xác nhận"
+                selected="@(Model.SelectedStatus == "Đã xác nhận" ? "selected" : null)">
+            Đã xác nhận
+        </option>
+
+        <option value="Đã hủy"
+                selected="@(Model.SelectedStatus == "Đã hủy" ? "selected" : null)">
+            Đã hủy
+        </option>
+
+    </select>
+</div>
+<!-- LỌC THEO SỰ KIỆN -->
+<div class="report-filter-group">
+    <label for="eventId">
+        <i class="fas fa-calendar-check"></i>
+        SỰ KIỆN
+    </label>
+
+    <select id="eventId" name="eventId">
+
+        <option value=""
+                selected="@(Model.SelectedEventId == null ? "selected" : null)">
+            Tất cả sự kiện
+        </option>
+
+        @foreach (var ev in Model.AvailableEvents)
+        {
+            <option value="@ev.Id"
+                    selected="@(Model.SelectedEventId == ev.Id ? "selected" : null)">
+                @ev.Name
+            </option>
+        }
+
+    </select>
+</div>
+
+        <button type="submit" class="report-filter-button">
+            <i class="fas fa-search"></i>
+            LỌC BÁO CÁO
+        </button>
+
+        <a asp-controller="AdminReport"
+           asp-action="Index"
+           class="report-reset-button">
+            <i class="fas fa-redo"></i>
+            ĐẶT LẠI
+        </a>
+
+    </form>
+    <!-- FORM XUẤT DANH SÁCH ĐĂNG KÝ EXCEL -->
+<div class="report-export-area">
+
+    <form asp-controller="AdminReport"
+          asp-action="ExportBookings"
+          method="get">
+
+        <input type="hidden"
+               name="startDate"
+               value="@Model.StartDate.ToString("yyyy-MM-dd")" />
+
+        <input type="hidden"
+               name="endDate"
+               value="@Model.EndDate.ToString("yyyy-MM-dd")" />
+
+        <input type="hidden"
+               name="status"
+               value="@Model.SelectedStatus" />
+
+        <input type="hidden"
+               name="eventId"
+               value="@Model.SelectedEventId" />
+
+        <button type="submit" class="btn-export-excel">
+            <i class="fas fa-file-excel"></i>
+            Xuất danh sách đăng ký Excel
+        </button>
+
+    </form>
+        <!-- FORM XUẤT BÁO CÁO DOANH THU EXCEL -->
+        <form asp-controller="AdminReport"
+              asp-action="ExportRevenue"
+              method="get">
+
+            <input type="hidden"
+                   name="startDate"
+                   value="@Model.StartDate.ToString("yyyy-MM-dd")" />
+
+            <input type="hidden"
+                   name="endDate"
+                   value="@Model.EndDate.ToString("yyyy-MM-dd")" />
+
+            <input type="hidden"
+                   name="status"
+                   value="@Model.SelectedStatus" />
+
+            <input type="hidden"
+                   name="eventId"
+                   value="@Model.SelectedEventId" />
+
+            <button type="submit" class="btn-export-revenue">
+                <i class="fas fa-file-excel"></i>
+                Xuất báo cáo doanh thu Excel
+            </button>
+
+        </form>
+        <!-- FORM XUẤT BÁO CÁO PDF -->
+        <form asp-controller="AdminReport"
+              asp-action="ExportPdf"
+              method="get">
+
+            <input type="hidden"
+                   name="startDate"
+                   value="@Model.StartDate.ToString("yyyy-MM-dd")" />
+
+            <input type="hidden"
+                   name="endDate"
+                   value="@Model.EndDate.ToString("yyyy-MM-dd")" />
+
+            <input type="hidden"
+                   name="status"
+                   value="@Model.SelectedStatus" />
+
+            <input type="hidden"
+                   name="eventId"
+                   value="@Model.SelectedEventId" />
+
+            <button type="submit" class="btn-export-pdf">
+                <i class="fas fa-file-pdf"></i>
+                Xuất báo cáo PDF
+            </button>
+
+        </form>
+
+</div>
+
+</section>
+<!-- CÁC THẺ THỐNG KÊ -->
+<section class="report-stats">
+
+    <div class="report-card">
+        <div class="report-card-top">
+            <div class="report-card-label">TỔNG SỰ KIỆN</div>
+            <div class="report-card-icon">
+                <i class="fas fa-calendar-alt"></i>
+            </div>
+        </div>
+
+        <div class="report-card-value">
+            @Model.TotalEvents.ToString("N0")
+        </div>
+
+        <div class="report-card-description">
+            Tổng số sự kiện toàn hệ thống
+        </div>
+    </div>
+
+    <div class="report-card">
+        <div class="report-card-top">
+            <div class="report-card-label">TỔNG ĐĂNG KÝ</div>
+            <div class="report-card-icon">
+                <i class="fas fa-clipboard-list"></i>
+            </div>
+        </div>
+
+        <div class="report-card-value">
+            @Model.TotalBookings.ToString("N0")
+        </div>
+
+        <div class="report-card-description">
+            Tất cả lượt đăng ký
+        </div>
+    </div>
+
+    <div class="report-card">
+        <div class="report-card-top">
+            <div class="report-card-label">KHÁCH HÀNG</div>
+            <div class="report-card-icon">
+                <i class="fas fa-users"></i>
+            </div>
+        </div>
+
+        <div class="report-card-value">
+            @Model.TotalCustomers.ToString("N0")
+        </div>
+
+        <div class="report-card-description">
+            Tổng tài khoản Customer toàn hệ thống
+        </div>
+    </div>
+
+    <div class="report-card">
+        <div class="report-card-top">
+            <div class="report-card-label">TỔNG MÓN ĂN</div>
+            <div class="report-card-icon">
+                <i class="fas fa-utensils"></i>
+            </div>
+        </div>
+
+        <div class="report-card-value">
+            @Model.TotalMenus.ToString("N0")
+        </div>
+
+        <div class="report-card-description">
+             Tổng món ăn toàn hệ thống
+        </div>
+    </div>
+
+    <div class="report-card">
+        <div class="report-card-top">
+            <div class="report-card-label">CHỜ DUYỆT</div>
+            <div class="report-card-icon">
+                <i class="fas fa-hourglass-half"></i>
+            </div>
+        </div>
+
+        <div class="report-card-value">
+            @Model.PendingBookings.ToString("N0")
+        </div>
+
+        <div class="report-card-description">
+            Đăng ký đang chờ xử lý
+        </div>
+    </div>
+
+    <div class="report-card">
+        <div class="report-card-top">
+            <div class="report-card-label">ĐÃ XÁC NHẬN</div>
+            <div class="report-card-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+        </div>
+
+        <div class="report-card-value">
+            @Model.ConfirmedBookings.ToString("N0")
+        </div>
+
+        <div class="report-card-description">
+            Đăng ký đã được duyệt
+        </div>
+    </div>
+
+    <div class="report-card">
+        <div class="report-card-top">
+            <div class="report-card-label">ĐÃ HỦY</div>
+            <div class="report-card-icon">
+                <i class="fas fa-times-circle"></i>
+            </div>
+        </div>
+
+        <div class="report-card-value">
+            @Model.CancelledBookings.ToString("N0")
+        </div>
+
+        <div class="report-card-description">
+            Đăng ký đã bị hủy
+        </div>
+    </div>
+
+    <div class="report-card revenue">
+        <div class="report-card-top">
+            <div class="report-card-label">DOANH THU DỰ KIẾN</div>
+            <div class="report-card-icon">
+                <i class="fas fa-coins"></i>
+            </div>
+        </div>
+
+        <div class="report-card-value">
+            @Model.ConfirmedRevenue.ToString("N0") VNĐ
+        </div>
+
+        <div class="report-card-description">
+            Từ đăng ký đã xác nhận
+        </div>
+    </div>
+
+</section>
+
+<!-- THỐNG KÊ TRẠNG THÁI -->
+<section class="report-section">
+
+    <h2>Tình hình xử lý đăng ký</h2>
+
+    <div class="report-section-description">
+        Tổng hợp số lượng đăng ký theo trạng thái hiện tại trong thời gian đã chọn.
+    </div>
+
+    <div class="report-status-list">
+
+        <div class="report-status-item pending">
+            <span>CHỜ DUYỆT</span>
+            <strong>
+                @Model.PendingBookings.ToString("N0")
+            </strong>
+        </div>
+
+        <div class="report-status-item confirmed">
+            <span>ĐÃ XÁC NHẬN</span>
+            <strong>
+                @Model.ConfirmedBookings.ToString("N0")
+            </strong>
+        </div>
+
+        <div class="report-status-item cancelled">
+            <span>ĐÃ HỦY</span>
+            <strong>
+                @Model.CancelledBookings.ToString("N0")
+            </strong>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LƯU Ý DOANH THU -->
+<section class="report-note">
+    <strong>
+        <i class="fas fa-info-circle"></i>
+        Lưu ý về số liệu doanh thu:
+    </strong>
+
+    Doanh thu trên trang báo cáo được tính từ các lượt đăng ký
+    có trạng thái "Đã xác nhận", theo công thức:
+
+    <strong>
+        Giá sự kiện × Số lượng khách đăng ký.
+    </strong>
+
+    Đây là doanh thu dự kiến, chưa phải số tiền thực tế đã thu,
+    vì hệ thống hiện chưa tích hợp chức năng thanh toán.
+</section>
+<!-- BIỂU ĐỒ DOANH THU THEO THÁNG -->
+<section class="report-revenue-panel">
+
+    <div class="report-revenue-header">
+        <div>
+            <h3>
+                <i class="fas fa-chart-line"></i>
+                Doanh thu theo khoảng thời gian
+            </h3>
+
+            <p>
+                Thống kê doanh thu các đơn đặt sự kiện đã được xác nhận
+                theo từng tháng.
+            </p>
+        </div>
+    </div>
+
+    @if (Model.RevenueChartAmounts.Any(x => x > 0))
+    {
+        <div class="report-revenue-chart">
+            <canvas id="revenueByMonthChart"></canvas>
+        </div>
+    }
+    else
+    {
+        <div class="report-revenue-empty">
+            <i class="fas fa-chart-bar"></i>
+
+            <h4>Chưa có doanh thu trong khoảng thời gian này</h4>
+
+            <p>
+                Hãy thử thay đổi khoảng thời gian hoặc điều kiện lọc báo cáo.
+            </p>
+        </div>
+    }
+
+    <div class="report-revenue-note">
+        <i class="fas fa-info-circle"></i>
+        Doanh thu được tính từ giá sự kiện nhân với số lượng khách
+        của các đơn đã xác nhận. Đây là doanh thu dự kiến.
+    </div>
+
+</section>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+@if (Model.RevenueChartAmounts.Any(x => x > 0))
+{
+    <script>
+        const revenueLabels = @Html.Raw(
+            System.Text.Json.JsonSerializer.Serialize(
+                Model.RevenueChartLabels
+            )
+        );
+
+        const revenueAmounts = @Html.Raw(
+            System.Text.Json.JsonSerializer.Serialize(
+                Model.RevenueChartAmounts
+            )
+        );
+
+        const revenueCanvas = document.getElementById(
+            'revenueByMonthChart'
+        );
+
+        if (revenueCanvas) {
+            new Chart(revenueCanvas, {
+                type: 'bar',
+
+                data: {
+                    labels: revenueLabels,
+
+                    datasets: [{
+                        label: 'Doanh thu',
+
+                        data: revenueAmounts,
+
+                        backgroundColor: 'rgba(20, 89, 75, 0.8)',
+
+                        borderColor: '#D4AF55',
+
+                        borderWidth: 2,
+
+                        borderRadius: 7,
+
+                        maxBarThickness: 55
+                    }]
+                },
+
+                options: {
+                    responsive: true,
+
+                    maintainAspectRatio: false,
+
+                    interaction: {
+                        intersect: false,
+                        mode: 'index'
+                    },
+
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        },
+
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const value = context.parsed.y || 0;
+
+                                    return 'Doanh thu: ' +
+                                        new Intl.NumberFormat('vi-VN', {
+                                            style: 'currency',
+                                            currency: 'VND',
+                                            maximumFractionDigits: 0
+                                        }).format(value);
+                                }
+                            }
+                        }
+                    },
+
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+
+                            ticks: {
+                                callback: function(value) {
+                                    return new Intl.NumberFormat('vi-VN')
+                                        .format(value) + ' đ';
+                                }
+                            },
+
+                            title: {
+                                display: true,
+                                text: 'Doanh thu (VNĐ)'
+                            }
+                        },
+
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Tháng đặt sự kiện'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+}

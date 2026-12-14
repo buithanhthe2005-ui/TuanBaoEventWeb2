@@ -1,0 +1,1176 @@
+﻿
+@model TuanBaoEventWeb2.ViewModels.AdminDashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard quản trị";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    .dashboard-heading {
+        margin-bottom: 27px;
+    }
+
+    .dashboard-heading .eyebrow {
+        color: #A77D27;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 2px;
+        margin-bottom: 9px;
+    }
+
+    .dashboard-heading h1 {
+        color: #003C32;
+        font-family: 'Playfair Display', serif;
+        font-size: 31px;
+        margin: 0 0 8px;
+    }
+
+    .dashboard-heading p {
+        color: #777F7B;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .dashboard-stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 17px;
+        margin-bottom: 27px;
+    }
+
+    .dashboard-stat {
+        background: white;
+        padding: 22px;
+        border: 1px solid #E9EAE5;
+        border-radius: 12px;
+    }
+
+    .dashboard-stat-label {
+        color: #777F7B;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .dashboard-stat-number {
+        color: #003C32;
+        font-size: 29px;
+        font-weight: 800;
+        margin-top: 17px;
+    }
+
+    .dashboard-stat-note {
+        color: #999F9A;
+        font-size: 10px;
+        margin-top: 7px;
+    }
+
+    .dashboard-panel {
+        background: white;
+        border: 1px solid #E9EAE5;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .dashboard-panel-heading {
+        padding: 21px 23px;
+        border-bottom: 1px solid #EEEEEA;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .dashboard-panel-heading h2 {
+        color: #003C32;
+        font-family: 'Playfair Display', serif;
+        font-size: 19px;
+        margin: 0;
+    }
+
+    .dashboard-panel-heading span {
+        color: #999F9A;
+        font-size: 10px;
+    }
+
+    .dashboard-table-wrap {
+        overflow-x: auto;
+    }
+
+    .dashboard-table {
+        width: 100%;
+        min-width: 650px;
+        border-collapse: collapse;
+    }
+
+    .dashboard-table th {
+        background: #FAFAF7;
+        color: #858C87;
+        font-size: 10px;
+        letter-spacing: .5px;
+        text-align: left;
+        padding: 14px 18px;
+    }
+
+    .dashboard-table td {
+        padding: 15px 18px;
+        border-bottom: 1px solid #F0F0EC;
+        color: #4F5752;
+        font-size: 11px;
+    }
+
+    .dashboard-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .dashboard-booking-id {
+        color: #A77D27;
+        font-weight: 800;
+    }
+
+    .dashboard-status {
+        display: inline-block;
+        padding: 6px 9px;
+        border-radius: 20px;
+        background: #FFF3D8;
+        color: #A36D13;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .dashboard-status.confirmed {
+        background: #E4F4EB;
+        color: #16865B;
+    }
+
+    .dashboard-status.cancelled {
+        background: #FCE9E7;
+        color: #C3473E;
+    }
+
+    .dashboard-empty {
+        padding: 38px 15px;
+        text-align: center;
+        color: #999F9A;
+        font-size: 12px;
+    }
+
+    @@media(max-width: 1050px) {
+        .dashboard-stats {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @@media(max-width: 520px) {
+        .dashboard-stats {
+            grid-template-columns: 1fr;
+        }
+    }
+    /* BIỂU ĐỒ DASHBOARD */
+
+.dashboard-chart-panel {
+    background: #FFFFFF;
+    border: 1px solid #E9EAE5;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 27px;
+}
+
+.dashboard-chart-content {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 25px;
+    padding: 25px;
+}
+
+.dashboard-chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    height: 280px;
+    margin: auto;
+}
+
+.dashboard-chart-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.chart-summary-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.chart-summary-item strong {
+    color: #003C32;
+    font-size: 13px;
+}
+
+.chart-summary-item p {
+    color: #777F7B;
+    font-size: 11px;
+    margin: 5px 0 0;
+}
+
+.chart-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.chart-dot.pending {
+    background: #D4AF55;
+}
+
+.chart-dot.confirmed {
+    background: #15966A;
+}
+
+.chart-dot.cancelled {
+    background: #C3473E;
+}
+
+.chart-total {
+    border-top: 1px solid #EEEEEA;
+    padding-top: 17px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.chart-total span {
+    color: #777F7B;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.chart-total strong {
+    color: #003C32;
+    font-size: 25px;
+}
+
+@@media(max-width: 700px) {
+    .dashboard-chart-content {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-chart-container {
+        height: 250px;
+    }
+}
+/* BIỂU ĐỒ ĐĂNG KÝ THEO THÁNG */
+.monthly-chart-panel {
+    margin-bottom: 27px;
+}
+
+.monthly-chart-content {
+    padding: 25px;
+}
+
+.monthly-chart-container {
+    position: relative;
+    width: 100%;
+    height: 320px;
+}
+    .monthly-chart-content {
+        padding: 15px;
+    }
+
+    .monthly-chart-container {
+        height: 260px;
+    }
+}
+/* TOP 5 SỰ KIỆN NỔI BẬT */
+.top-events-panel {
+    margin-bottom: 27px;
+}
+
+.top-events-content {
+    padding: 25px;
+}
+
+.top-events-chart-container {
+    position: relative;
+    width: 100%;
+    height: 330px;
+}
+
+.top-events-empty {
+    text-align: center;
+    padding: 45px 15px;
+    color: #777F7B;
+    font-size: 13px;
+}
+    .top-events-content {
+        padding: 15px;
+    }
+
+    .top-events-chart-container {
+        height: 300px;
+    }
+}
+/* THẺ DOANH THU DỰ KIẾN */
+.stat-card.revenue-card {
+    border-left: 4px solid #D4AF55;
+}
+
+.stat-card.revenue-card .stat-card-value {
+    color: #14594B;
+    font-weight: 800;
+}
+    /* BIỂU ĐỒ DOANH THU THEO THÁNG */
+    .revenue-chart-panel {
+        margin-bottom: 27px;
+    }
+
+    .revenue-chart-content {
+        padding: 25px;
+    }
+
+    .revenue-chart-container {
+        position: relative;
+        width: 100%;
+        height: 330px;
+    }
+
+     (max-width: 700px) {
+        .revenue-chart-content {
+            padding: 15px;
+        }
+
+        .revenue-chart-container {
+            height: 270px;
+        }
+    }
+    /* =========================================
+       122.19.7 - HOÀN THIỆN DASHBOARD ADMIN
+       ========================================= */
+
+    /* 1. KHU VỰC THỐNG KÊ */
+    .dashboard-stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+        margin-bottom: 28px;
+    }
+
+    .stat-card {
+        min-width: 0;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 22px;
+        background: #FFFFFF;
+        border: 1px solid #E9EAE5;
+        border-radius: 12px;
+        box-shadow: 0 3px 12px rgba(0, 60, 50, 0.04);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 22px rgba(0, 60, 50, 0.09);
+        }
+
+    .stat-card-content {
+        min-width: 0;
+    }
+
+    .stat-card-label {
+        color: #777F7B;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+
+    .stat-card-value {
+        color: #003C32;
+        font-size: 25px;
+        font-weight: 800;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    .stat-card-description {
+        color: #777F7B;
+        font-size: 11px;
+        margin-top: 5px;
+    }
+
+    .stat-card-icon {
+        flex-shrink: 0;
+        width: 44px;
+        height: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        background: #F7F5EF;
+        color: #B38C35;
+        font-size: 19px;
+    }
+
+    /* 2. CÁC KHUNG BIỂU ĐỒ */
+    .dashboard-chart-panel {
+        width: 100%;
+        min-width: 0;
+        background: #FFFFFF;
+        border: 1px solid #E9EAE5;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 25px;
+        box-shadow: 0 3px 12px rgba(0, 60, 50, 0.035);
+    }
+
+    .dashboard-panel-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        flex-wrap: wrap;
+        padding: 20px 24px;
+        border-bottom: 1px solid #EEEEEA;
+    }
+
+        .dashboard-panel-heading h2 {
+            color: #003C32;
+            font-size: 16px;
+            font-weight: 800;
+            margin: 0 0 6px;
+        }
+
+        .dashboard-panel-heading span {
+            color: #777F7B;
+            font-size: 11px;
+        }
+
+    .dashboard-chart-content,
+    .monthly-chart-content,
+    .top-events-content,
+    .revenue-chart-content {
+        min-width: 0;
+    }
+
+    /* 3. HIỆU ỨNG HOVER CHO CÁC KHUNG */
+    .dashboard-chart-panel:hover {
+        box-shadow: 0 7px 20px rgba(0, 60, 50, 0.06);
+        transition: box-shadow 0.2s ease;
+    }
+
+    /* 4. TRÁNH BIỂU ĐỒ TRÀN KHỎI KHUNG */
+    .dashboard-chart-container,
+    .monthly-chart-container,
+    .top-events-chart-container,
+    .revenue-chart-container {
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    /* 5. BẢNG DỮ LIỆU */
+    .table-responsive {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+        .table-responsive table {
+            min-width: 650px;
+            width: 100%;
+        }
+
+        .table-responsive th,
+        .table-responsive td {
+            white-space: nowrap;
+            vertical-align: middle;
+        }
+
+    /* 6. MÁY TÍNH BẢNG */
+    @@media (max-width: 1050px) {
+        .dashboard-stats {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .dashboard-chart-content {
+            gap: 18px;
+        }
+    }
+
+    /* 7. ĐIỆN THOẠI */
+    @@media (max-width: 700px) {
+        .dashboard-stats {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 11px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            padding: 14px;
+            gap: 8px;
+        }
+
+        .stat-card-value {
+            font-size: 19px;
+        }
+
+        .stat-card-label {
+            font-size: 9px;
+        }
+
+        .stat-card-description {
+            font-size: 10px;
+        }
+
+        .stat-card-icon {
+            width: 34px;
+            height: 34px;
+            font-size: 15px;
+        }
+
+        .dashboard-panel-heading {
+            padding: 16px;
+            align-items: flex-start;
+        }
+
+            .dashboard-panel-heading h2 {
+                font-size: 14px;
+            }
+
+        .dashboard-chart-panel {
+            margin-bottom: 18px;
+        }
+    }
+
+    /* 8. ĐIỆN THOẠI MÀN HÌNH NHỎ */
+    @@media (max-width: 380px) {
+        .dashboard-stats {
+            grid-template-columns: 1fr;
+        }
+
+        .stat-card {
+            padding: 16px;
+        }
+
+        .stat-card-value {
+            font-size: 22px;
+        }
+    }
+</style>
+
+<section class="dashboard-heading">
+    <div class="eyebrow">ADMINISTRATION OVERVIEW</div>
+    <h1>Dashboard</h1>
+    <p>Chào mừng bạn đến với hệ thống quản trị Tuấn Bảo Palace.</p>
+</section>
+
+<section class="dashboard-stats">
+
+    <div class="dashboard-stat">
+        <div class="dashboard-stat-label">TỔNG SỰ KIỆN</div>
+        <div class="dashboard-stat-number">@Model.TotalEvents</div>
+        <div class="dashboard-stat-note">Sự kiện trong hệ thống</div>
+    </div>
+
+    <div class="dashboard-stat">
+        <div class="dashboard-stat-label">TỔNG ĐĂNG KÝ</div>
+        <div class="dashboard-stat-number">@Model.TotalBookings</div>
+        <div class="dashboard-stat-note">Tất cả lượt đăng ký</div>
+    </div>
+
+    <div class="dashboard-stat">
+        <div class="dashboard-stat-label">CHỜ DUYỆT</div>
+        <div class="dashboard-stat-number">@Model.PendingBookings</div>
+        <div class="dashboard-stat-note">Đăng ký cần xử lý</div>
+    </div>
+
+    <div class="dashboard-stat">
+        <div class="dashboard-stat-label">KHÁCH HÀNG</div>
+        <div class="dashboard-stat-number">@Model.TotalCustomers</div>
+        <div class="dashboard-stat-note">Tài khoản Customer</div>
+    </div>
+        <!-- Tổng số món ăn -->
+    <div class="dashboard-stat">
+        <div class="dashboard-stat-label">TỔNG MÓN ĂN</div>
+        <div class="dashboard-stat-number">@Model.TotalMenus</div>
+        <div class="dashboard-stat-note">Món ăn trong thực đơn</div>
+    </div>
+
+    <!-- Đăng ký đã xác nhận -->
+    <div class="dashboard-stat">
+        <div class="dashboard-stat-label">ĐÃ XÁC NHẬN</div>
+        <div class="dashboard-stat-number">@Model.ConfirmedBookings</div>
+        <div class="dashboard-stat-note">Đăng ký được Admin xác nhận</div>
+    </div>
+
+    <!-- Đăng ký đã hủy -->
+    <div class="dashboard-stat">
+        <div class="dashboard-stat-label">ĐÃ HỦY</div>
+        <div class="dashboard-stat-number">@Model.CancelledBookings</div>
+        <div class="dashboard-stat-note">Đăng ký đã bị hủy</div>
+    </div>
+
+    <div class="dashboard-stat">
+    <div class="dashboard-stat-content">
+        <div class="dashboard-stat-label">
+            DOANH THU DỰ KIẾN
+        </div>
+
+        <div class="dashboard-stat-value">
+            @Model.ConfirmedRevenue.ToString("N0") VNĐ
+        </div>
+
+        <div class="dashboard-stat-description">
+            Từ các đăng ký đã xác nhận
+        </div>
+    </div>
+
+    <div class="dashboard-stat-icon">
+        <i class="fas fa-coins"></i>
+    </div>
+</div>
+</section>
+<!-- BIỂU ĐỒ TRẠNG THÁI BOOKING -->
+<section class="dashboard-chart-panel">
+
+    <div class="dashboard-panel-heading">
+        <div>
+            <h2>Tình trạng đăng ký sự kiện</h2>
+            <span>Thống kê theo trạng thái đăng ký</span>
+        </div>
+        <span>Booking Overview</span>
+    </div>
+
+    <div class="dashboard-chart-content">
+
+        <div class="dashboard-chart-container">
+            <canvas id="bookingStatusChart"></canvas>
+        </div>
+
+        <div class="dashboard-chart-summary">
+
+            <div class="chart-summary-item">
+                <span class="chart-dot pending"></span>
+                <div>
+                    <strong>Chờ duyệt</strong>
+                    <p>@Model.PendingBookings lượt đăng ký</p>
+                </div>
+            </div>
+
+            <div class="chart-summary-item">
+                <span class="chart-dot confirmed"></span>
+                <div>
+                    <strong>Đã xác nhận</strong>
+                    <p>@Model.ConfirmedBookings lượt đăng ký</p>
+                </div>
+            </div>
+
+            <div class="chart-summary-item">
+                <span class="chart-dot cancelled"></span>
+                <div>
+                    <strong>Đã hủy</strong>
+                    <p>@Model.CancelledBookings lượt đăng ký</p>
+                </div>
+            </div>
+
+            <div class="chart-total">
+                <span>TỔNG ĐĂNG KÝ</span>
+                <strong>@Model.TotalBookings</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<section class="dashboard-panel">
+
+    <div class="dashboard-panel-heading">
+        <h2>Đăng ký gần đây</h2>
+        <span>5 lượt đăng ký mới nhất</span>
+    </div>
+
+    @if (Model.RecentBookings.Any())
+    {
+        <div class="dashboard-table-wrap">
+            <table class="dashboard-table">
+                <thead>
+                    <tr>
+                        <th>MÃ ĐĂNG KÝ</th>
+                        <th>KHÁCH HÀNG</th>
+                        <th>SỰ KIỆN</th>
+                        <th>NGÀY ĐĂNG KÝ</th>
+                        <th>TRẠNG THÁI</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var booking in Model.RecentBookings)
+                    {
+                        var statusClass =
+                            booking.Status == "Đã xác nhận" ? "confirmed" :
+                            booking.Status == "Đã hủy" ? "cancelled" : "";
+
+                        <tr>
+                            <td class="dashboard-booking-id">#@booking.Id</td>
+                            <td>@booking.FullName</td>
+                            <td>@(booking.Event?.Name ?? "Sự kiện đã bị xóa")</td>
+                            <td>@booking.BookingDate.ToString("dd/MM/yyyy HH:mm")</td>
+                            <td>
+                                <span class="dashboard-status @statusClass">
+                                    @booking.Status
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="dashboard-empty">
+            Chưa có lượt đăng ký nào trong hệ thống.
+        </div>
+    }
+
+</section>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const canvas = document.getElementById("bookingStatusChart");
+
+        if (!canvas) return;
+
+        const pending = @Model.PendingBookings;
+        const confirmed = @Model.ConfirmedBookings;
+        const cancelled = @Model.CancelledBookings;
+
+        new Chart(canvas, {
+            type: "doughnut",
+
+            data: {
+                labels: [
+                    "Chờ duyệt",
+                    "Đã xác nhận",
+                    "Đã hủy"
+                ],
+
+                datasets: [{
+                    data: [
+                        pending,
+                        confirmed,
+                        cancelled
+                    ],
+
+                    backgroundColor: [
+                        "#D4AF55",
+                        "#15966A",
+                        "#C3473E"
+                    ],
+
+                    borderColor: "#FFFFFF",
+                    borderWidth: 4,
+                    hoverOffset: 10
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                cutout: "68%",
+
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+
+                    tooltip: {
+                        callbacks: {
+                            label: function (context) {
+                                return context.label + ": " +
+                                    context.raw + " lượt";
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+    });
+</script>
+<!-- BIỂU ĐỒ ĐĂNG KÝ THEO THÁNG -->
+<section class="dashboard-chart-panel monthly-chart-panel">
+
+    <div class="dashboard-panel-heading">
+        <div>
+            <h2>Lượt đăng ký theo tháng</h2>
+            <span>Thống kê số lượt đăng ký trong 6 tháng gần nhất</span>
+        </div>
+
+        <span>Monthly Statistics</span>
+    </div>
+
+    <div class="monthly-chart-content">
+        <div class="monthly-chart-container">
+            <canvas id="monthlyBookingChart"></canvas>
+        </div>
+    </div>
+
+</section>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const canvas = document.getElementById("monthlyBookingChart");
+
+    if (!canvas) return;
+
+    // Nhận dữ liệu từ ViewModel
+    const labels = @Html.Raw(
+        System.Text.Json.JsonSerializer.Serialize(Model.MonthlyBookingLabels)
+    );
+
+    const bookingCounts = @Html.Raw(
+        System.Text.Json.JsonSerializer.Serialize(Model.MonthlyBookingCounts)
+    );
+
+    // Tạo biểu đồ cột
+    new Chart(canvas, {
+        type: "bar",
+
+        data: {
+            labels: labels,
+
+            datasets: [{
+                label: "Lượt đăng ký",
+
+                data: bookingCounts,
+
+                backgroundColor: "#14594B",
+
+                hoverBackgroundColor: "#D4AF55",
+
+                borderColor: "#D4AF55",
+
+                borderWidth: 1,
+
+                borderRadius: 7,
+
+                maxBarThickness: 55
+            }]
+        },
+
+        options: {
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: false
+                },
+
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return context.raw + " lượt đăng ký";
+                        }
+                    }
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+
+                    ticks: {
+                        precision: 0,
+                        stepSize: 1,
+                        color: "#777F7B"
+                    },
+
+                    grid: {
+                        color: "#EEEEEA"
+                    }
+                },
+
+                x: {
+                    ticks: {
+                        color: "#777F7B"
+                    },
+
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        }
+    });
+
+});
+</script>
+<!-- TOP 5 SỰ KIỆN ĐƯỢC ĐĂNG KÝ NHIỀU NHẤT -->
+<section class="dashboard-chart-panel top-events-panel">
+
+    <div class="dashboard-panel-heading">
+        <div>
+            <h2>Top 5 sự kiện nổi bật</h2>
+            <span>Những sự kiện có nhiều lượt đăng ký nhất</span>
+        </div>
+
+        <span>Top Events</span>
+    </div>
+
+    <div class="top-events-content">
+
+        @if (Model.TopEvents.Any())
+        {
+            <div class="top-events-chart-container">
+                <canvas id="topEventsChart"></canvas>
+            </div>
+        }
+        else
+        {
+            <div class="top-events-empty">
+                <p>Chưa có dữ liệu đăng ký sự kiện.</p>
+            </div>
+        }
+
+    </div>
+
+</section>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const canvas = document.getElementById("topEventsChart");
+
+    if (!canvas) return;
+
+    // Lấy dữ liệu Top 5 từ ViewModel
+    const eventNames = @Html.Raw(
+        System.Text.Json.JsonSerializer.Serialize(
+            Model.TopEvents.Select(x => x.EventName)
+        )
+    );
+
+    const bookingCounts = @Html.Raw(
+        System.Text.Json.JsonSerializer.Serialize(
+            Model.TopEvents.Select(x => x.BookingCount)
+        )
+    );
+
+    // Tạo biểu đồ thanh ngang
+    new Chart(canvas, {
+
+        type: "bar",
+
+        data: {
+            labels: eventNames,
+
+            datasets: [{
+                label: "Lượt đăng ký",
+
+                data: bookingCounts,
+
+                backgroundColor: [
+                    "#D4AF55",
+                    "#14594B",
+                    "#287866",
+                    "#65A18E",
+                    "#A8C7B9"
+                ],
+
+                borderRadius: 7,
+
+                borderSkipped: false,
+
+                barThickness: 28
+            }]
+        },
+
+        options: {
+            indexAxis: "y",
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: false
+                },
+
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return context.raw + " lượt đăng ký";
+                        }
+                    }
+                }
+            },
+
+            scales: {
+                x: {
+                    beginAtZero: true,
+
+                    ticks: {
+                        precision: 0,
+                        stepSize: 1,
+                        color: "#777F7B"
+                    },
+
+                    grid: {
+                        color: "#EEEEEA"
+                    }
+                },
+
+                y: {
+                    ticks: {
+                        color: "#003C32",
+                        font: {
+                            size: 12,
+                            weight: "bold"
+                        }
+                    },
+
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        }
+    });
+
+});
+</script>
+<!-- BIỂU ĐỒ DOANH THU THEO THÁNG -->
+<section class="dashboard-chart-panel revenue-chart-panel">
+
+    <div class="dashboard-panel-heading">
+        <div>
+            <h2>Doanh thu dự kiến theo tháng</h2>
+            <span>
+                Thống kê doanh thu từ các đăng ký đã xác nhận
+                trong 6 tháng gần nhất
+            </span>
+        </div>
+
+        <span>Monthly Revenue</span>
+    </div>
+
+    <div class="revenue-chart-content">
+        <div class="revenue-chart-container">
+            <canvas id="monthlyRevenueChart"></canvas>
+        </div>
+    </div>
+
+</section>
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const canvas = document.getElementById("monthlyRevenueChart");
+
+        if (!canvas) return;
+
+        // Lấy nhãn tháng từ ViewModel
+        const labels = @Html.Raw(
+                        System.Text.Json.JsonSerializer.Serialize(
+                                Model.MonthlyRevenueLabels
+                        )
+                );
+
+        // Lấy doanh thu từng tháng từ ViewModel
+        const revenueAmounts = @Html.Raw(
+                        System.Text.Json.JsonSerializer.Serialize(
+                                Model.MonthlyRevenueAmounts
+                        )
+                );
+
+        // Tạo biểu đồ doanh thu
+        new Chart(canvas, {
+
+            type: "bar",
+
+            data: {
+                labels: labels,
+
+                datasets: [{
+                    label: "Doanh thu dự kiến",
+
+                    data: revenueAmounts,
+
+                    backgroundColor: "#D4AF55",
+
+                    hoverBackgroundColor: "#14594B",
+
+                    borderColor: "#B38C35",
+
+                    borderWidth: 1,
+
+                    borderRadius: 7,
+
+                    maxBarThickness: 55
+                }]
+            },
+
+            options: {
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return "Doanh thu: " +
+                                    Number(context.raw).toLocaleString("vi-VN") +
+                                    " VNĐ";
+                            }
+                        }
+                    }
+                },
+
+                scales: {
+                    y: {
+                        beginAtZero: true,
+
+                        ticks: {
+                            color: "#777F7B",
+
+                            callback: function(value) {
+                                return Number(value).toLocaleString("vi-VN") +
+                                    " đ";
+                            }
+                        },
+
+                        grid: {
+                            color: "#EEEEEA"
+                        }
+                    },
+
+                    x: {
+                        ticks: {
+                            color: "#777F7B"
+                        },
+
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+
+    });
+</script>

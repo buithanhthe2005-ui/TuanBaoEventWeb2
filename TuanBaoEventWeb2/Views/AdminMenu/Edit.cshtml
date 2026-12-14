@@ -1,0 +1,421 @@
+﻿
+@model TuanBaoEventWeb2.Models.Menu
+
+@{
+    ViewData["Title"] = "Chỉnh sửa món ăn";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<style>
+    .menu-edit-page {
+        padding: 10px 5px 35px;
+        color: #252B29;
+    }
+
+    .edit-heading {
+        margin-bottom: 24px;
+    }
+
+    .edit-heading h2 {
+        color: #003C32;
+        font-weight: 800;
+        margin-bottom: 7px;
+    }
+
+    .edit-heading p {
+        color: #777F7B;
+        margin: 0;
+    }
+
+    .edit-card {
+        background: #fff;
+        border: 1px solid #e9e5d9;
+        border-radius: 14px;
+        padding: 28px;
+        max-width: 950px;
+        box-shadow: 0 4px 18px rgba(0, 60, 50, .05);
+    }
+
+    .edit-section-title {
+        color: #003C32;
+        font-size: 18px;
+        font-weight: 750;
+        padding-bottom: 13px;
+        border-bottom: 1px solid #eeeae0;
+        margin-bottom: 22px;
+    }
+
+    .edit-card .form-label {
+        color: #333d39;
+        font-weight: 650;
+        margin-bottom: 8px;
+    }
+
+    .edit-card .form-control,
+    .edit-card .form-select {
+        border: 1px solid #deded7;
+        border-radius: 8px;
+        min-height: 44px;
+    }
+
+    .edit-card textarea.form-control {
+        min-height: 120px;
+    }
+
+    .edit-card .form-control:focus,
+    .edit-card .form-select:focus {
+        border-color: #D4AF55;
+        box-shadow: 0 0 0 3px rgba(212, 175, 85, .15);
+    }
+
+    .edit-check {
+        background: #f8f7f2;
+        border: 1px solid #eeeae0;
+        border-radius: 9px;
+        padding: 14px 16px;
+        height: 100%;
+    }
+
+    .edit-check .form-check-input:checked {
+        background-color: #003C32;
+        border-color: #003C32;
+    }
+
+    .current-image {
+        width: 100%;
+        max-width: 300px;
+        height: 190px;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 1px solid #e9e5d9;
+    }
+
+    .edit-preview-box {
+        width: 100%;
+        max-width: 300px;
+        height: 190px;
+        border: 1px dashed #c8b77e;
+        background: #faf9f4;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        color: #777F7B;
+    }
+
+    .edit-preview-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: none;
+    }
+
+    .btn-update-menu {
+        background: #003C32;
+        border: 1px solid #003C32;
+        color: #fff;
+        border-radius: 8px;
+        padding: 11px 22px;
+        font-weight: 700;
+    }
+
+    .btn-update-menu:hover {
+        background: #14594B;
+        color: #fff;
+    }
+
+    .btn-back-menu {
+        background: #fff;
+        border: 1px solid #D4AF55;
+        color: #8d6c24;
+        border-radius: 8px;
+        padding: 11px 22px;
+        font-weight: 650;
+        text-decoration: none;
+    }
+
+    .btn-back-menu:hover {
+        background: #faf7ed;
+        color: #8d6c24;
+    }
+
+    @@media (max-width: 576px) {
+        .edit-card {
+            padding: 17px;
+        }
+    }
+</style>
+
+<div class="menu-edit-page">
+
+    <div class="edit-heading">
+        <h2>CHỈNH SỬA MÓN ĂN</h2>
+        <p>Cập nhật thông tin thực đơn Tuấn Bảo Palace</p>
+    </div>
+
+    <div class="edit-card">
+
+        <div class="edit-section-title">
+            ✏️ Thông tin món ăn
+        </div>
+
+        <form asp-controller="AdminMenu"
+              asp-action="Edit"
+              asp-route-id="@Model.Id"
+              method="post"
+              enctype="multipart/form-data">
+
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="Id" />
+
+            <div asp-validation-summary="ModelOnly"
+                 class="alert alert-danger"></div>
+
+            <div class="row g-3">
+
+                <!-- TÊN MÓN -->
+                <div class="col-md-6">
+                    <label asp-for="Name" class="form-label">
+                        Tên món ăn <span class="text-danger">*</span>
+                    </label>
+
+                    <input asp-for="Name"
+                           class="form-control"
+                           placeholder="Nhập tên món ăn" />
+
+                    <span asp-validation-for="Name"
+                          class="text-danger small"></span>
+                </div>
+
+                <!-- LOẠI MÓN -->
+                <div class="col-md-6">
+                    <label asp-for="Category" class="form-label">
+                        Loại món ăn
+                    </label>
+
+                    <select asp-for="Category" class="form-select">
+                        <option value="">-- Chọn loại món --</option>
+                        <option value="Khai vị">Khai vị</option>
+                        <option value="Món chính">Món chính</option>
+                        <option value="Hải sản">Hải sản</option>
+                        <option value="Món lẩu">Món lẩu</option>
+                        <option value="Món tráng miệng">Món tráng miệng</option>
+                        <option value="Đồ uống">Đồ uống</option>
+                        <option value="Khác">Khác</option>
+                    </select>
+
+                    <span asp-validation-for="Category"
+                          class="text-danger small"></span>
+                </div>
+
+                <!-- GIÁ -->
+                <div class="col-md-6">
+                    <label asp-for="Price" class="form-label">
+                        Giá món ăn (VNĐ) <span class="text-danger">*</span>
+                    </label>
+
+                    <input asp-for="Price"
+                           type="number"
+                           min="0"
+                           step="1000"
+                           class="form-control" />
+
+                    <span asp-validation-for="Price"
+                          class="text-danger small"></span>
+                </div>
+
+                <!-- ẢNH MỚI -->
+                <div class="col-md-6">
+                    <label class="form-label" for="ImageFile">
+                        Chọn hình ảnh mới
+                    </label>
+
+                    <input type="file"
+                           id="ImageFile"
+                           name="ImageFile"
+                           class="form-control"
+                           accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+
+                    <div class="form-text">
+                        JPG, JPEG, PNG, WEBP. Tối đa 5 MB.
+                        Không chọn ảnh nếu muốn giữ ảnh hiện tại.
+                    </div>
+
+                    <span class="text-danger small" id="imageError">
+                        @Html.ValidationMessage("ImageFile")
+                    </span>
+                </div>
+
+                <!-- MÔ TẢ -->
+                <div class="col-12">
+                    <label asp-for="Description" class="form-label">
+                        Mô tả món ăn
+                    </label>
+
+                    <textarea asp-for="Description"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Nhập mô tả món ăn..."></textarea>
+
+                    <span asp-validation-for="Description"
+                          class="text-danger small"></span>
+                </div>
+
+                <!-- ẢNH HIỆN TẠI -->
+                <div class="col-md-6">
+                    <label class="form-label">
+                        Hình ảnh hiện tại
+                    </label>
+
+                    <div>
+                        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                        {
+                            <img src="@Model.ImageUrl"
+                                 alt="@Model.Name"
+                                 class="current-image" />
+                        }
+                        else
+                        {
+                            <div class="edit-preview-box">
+                                Chưa có hình ảnh
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <!-- XEM TRƯỚC ẢNH MỚI -->
+                <div class="col-md-6">
+                    <label class="form-label">
+                        Xem trước ảnh mới
+                    </label>
+
+                    <div class="edit-preview-box">
+                        <span id="previewText">
+                            Chưa chọn ảnh mới
+                        </span>
+
+                        <img id="imagePreview"
+                             alt="Xem trước ảnh mới" />
+                    </div>
+                </div>
+
+                <!-- TRẠNG THÁI -->
+                <div class="col-md-6">
+                    <div class="edit-check">
+                        <div class="form-check">
+                            <input asp-for="IsAvailable"
+                                   class="form-check-input" />
+
+                            <label asp-for="IsAvailable"
+                                   class="form-check-label fw-semibold">
+                                Còn phục vụ
+                            </label>
+                        </div>
+
+                        <small class="text-muted">
+                            Bỏ chọn nếu món hiện đang hết.
+                        </small>
+                    </div>
+                </div>
+
+                <!-- NỔI BẬT -->
+                <div class="col-md-6">
+                    <div class="edit-check">
+                        <div class="form-check">
+                            <input asp-for="IsFeatured"
+                                   class="form-check-input" />
+
+                            <label asp-for="IsFeatured"
+                                   class="form-check-label fw-semibold">
+                                Món ăn nổi bật
+                            </label>
+                        </div>
+
+                        <small class="text-muted">
+                            Chọn để đánh dấu món nổi bật.
+                        </small>
+                    </div>
+                </div>
+
+                <!-- NÚT -->
+                <div class="col-12 mt-4">
+                    <hr />
+
+                    <div class="d-flex flex-wrap gap-2">
+                        <button type="submit" class="btn-update-menu">
+                            💾 Lưu thay đổi
+                        </button>
+
+                        <a asp-controller="AdminMenu"
+                           asp-action="Index"
+                           class="btn-back-menu">
+                            Quay lại
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const imageInput = document.getElementById("ImageFile");
+        const imagePreview = document.getElementById("imagePreview");
+        const previewText = document.getElementById("previewText");
+        const imageError = document.getElementById("imageError");
+
+        imageInput.addEventListener("change", function () {
+            imageError.textContent = "";
+
+            const file = this.files[0];
+
+            if (!file) {
+                imagePreview.style.display = "none";
+                previewText.style.display = "block";
+                return;
+            }
+
+            const allowedTypes = [
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+            ];
+
+            if (!allowedTypes.includes(file.type)) {
+                imageError.textContent =
+                    "Vui lòng chọn ảnh JPG, JPEG, PNG hoặc WEBP.";
+
+                this.value = "";
+                imagePreview.style.display = "none";
+                previewText.style.display = "block";
+                return;
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+                imageError.textContent =
+                    "Ảnh không được vượt quá 5 MB.";
+
+                this.value = "";
+                imagePreview.style.display = "none";
+                previewText.style.display = "block";
+                return;
+            }
+
+            const reader = new FileReader();
+
+            reader.onload = function (event) {
+                imagePreview.src = event.target.result;
+                imagePreview.style.display = "block";
+                previewText.style.display = "none";
+            };
+
+            reader.readAsDataURL(file);
+        });
+    </script>
+}

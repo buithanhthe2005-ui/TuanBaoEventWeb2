@@ -1,0 +1,291 @@
+﻿
+@model TuanBaoEventWeb2.Models.Event
+
+@{
+    ViewData["Title"] = "Chi tiết sự kiện";
+}
+
+<section class="container py-5">
+
+    <div class="mb-4">
+        <a asp-controller="Event"
+           asp-action="Index"
+           class="text-decoration-none"
+           style="color:#B38C35;">
+            ← Quay lại danh sách sự kiện
+        </a>
+    </div>
+
+    <div class="row g-5 align-items-start">
+
+        <!-- Hình ảnh sự kiện -->
+        <div class="col-lg-6">
+            @if (!string.IsNullOrWhiteSpace(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl"
+                     alt="@Model.Name"
+                     class="w-100 rounded-4 shadow-sm"
+                     style="height:430px; object-fit:cover;" />
+            }
+            else
+            {
+                <div class="d-flex justify-content-center align-items-center rounded-4"
+                     style="height:430px; background:#E6E5DF;">
+                    <span class="text-secondary">
+                        Sự kiện chưa có hình ảnh
+                    </span>
+                </div>
+            }
+        </div>
+
+        <!-- Thông tin sự kiện -->
+        <div class="col-lg-6">
+
+            <span class="text-uppercase fw-semibold"
+                  style="color:#B38C35; letter-spacing:2px;">
+                @Model.Category
+            </span>
+
+            <h1 class="fw-bold mt-3 mb-4"
+                style="color:#003C32;">
+                @Model.Name
+            </h1>
+
+            <div class="p-4 rounded-4 mb-4"
+                 style="background:#F7F5EF;">
+
+                <div class="mb-3">
+                    <span class="fw-semibold" style="color:#003C32;">
+                        Ngày tổ chức
+                    </span>
+                    <div class="text-secondary mt-1">
+                        @Model.EventDate.ToString("dd/MM/yyyy")
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="mb-3">
+                    <span class="fw-semibold" style="color:#003C32;">
+                        Địa điểm
+                    </span>
+                    <div class="text-secondary mt-1">
+                        @Model.Location
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="mb-3">
+                    <span class="fw-semibold" style="color:#003C32;">
+                        Số lượng khách tối đa
+                    </span>
+                    <div class="text-secondary mt-1">
+                        @Model.MaxGuests khách
+                    </div>
+                </div>
+
+                <hr />
+
+                <div>
+                    <span class="fw-semibold" style="color:#003C32;">
+                        Giá sự kiện
+                    </span>
+                    <div class="fs-3 fw-bold mt-1"
+                         style="color:#B38C35;">
+                        @Model.Price.ToString("N0") VNĐ
+                    </div>
+                </div>
+            </div>
+
+            <h5 class="fw-bold" style="color:#003C32;">
+                Giới thiệu sự kiện
+            </h5>
+
+            <p class="text-secondary" style="line-height:1.8;">
+                @if (!string.IsNullOrWhiteSpace(Model.Description))
+                {
+                    @Model.Description
+                }
+                else
+                {
+                    <span>Thông tin mô tả đang được cập nhật.</span>
+                }
+            </p>
+
+            <a asp-controller="Event"
+               asp-action="Index"
+               class="btn text-white px-4 py-3 mt-3"
+               style="background:#003C32;">
+                Quay lại danh sách sự kiện
+            </a>
+
+        </div>
+    </div>
+</section>
+
+@{
+    var eventMenus =
+        ViewBag.EventMenus as
+        IEnumerable<TuanBaoEventWeb2.Models.Menu>
+        ?? Enumerable.Empty<TuanBaoEventWeb2.Models.Menu>();
+}
+
+<style>
+    .public-event-menu {
+        margin-top: 45px;
+        padding: 30px 0;
+    }
+
+    .public-event-menu-title {
+        text-align: center;
+        color: #003C32;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .public-event-menu-subtitle {
+        text-align: center;
+        color: #777F7B;
+        margin-bottom: 30px;
+    }
+
+    .public-menu-card {
+        background: #fff;
+        height: 100%;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 5px 18px rgba(0,0,0,.07);
+        transition: .25s;
+    }
+
+    .public-menu-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,.12);
+    }
+
+    .public-menu-image {
+        width: 100%;
+        height: 210px;
+        object-fit: cover;
+        background: #eee;
+    }
+
+    .public-menu-content {
+        padding: 18px;
+    }
+
+    .public-menu-category {
+        color: #B38C35;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+    .public-menu-name {
+        color: #003C32;
+        font-weight: 800;
+        margin: 8px 0;
+        font-size: 19px;
+    }
+
+    .public-menu-price {
+        color: #B38C35;
+        font-size: 18px;
+        font-weight: 800;
+        margin-top: 12px;
+    }
+
+    .public-menu-empty {
+        text-align: center;
+        padding: 35px;
+        background: #F7F5EF;
+        border-radius: 12px;
+        color: #777F7B;
+    }
+</style>
+
+<section class="public-event-menu">
+
+    <h2 class="public-event-menu-title">
+        THỰC ĐƠN CỦA SỰ KIỆN
+    </h2>
+
+    <p class="public-event-menu-subtitle">
+        Những món ăn được lựa chọn dành riêng cho sự kiện này
+    </p>
+
+    @if (eventMenus.Any())
+    {
+        <div class="row g-4">
+
+            @foreach (var item in eventMenus)
+            {
+                <div class="col-lg-4 col-md-6">
+
+                    <div class="public-menu-card">
+
+                        @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                        {
+                            <img src="@item.ImageUrl"
+                                 alt="@item.Name"
+                                 class="public-menu-image"
+                                 onerror="this.onerror=null;this.src='/images/no-image.png';" />
+                        }
+                        else
+                        {
+                            <div class="public-menu-image
+                                        d-flex justify-content-center
+                                        align-items-center">
+                                <span class="text-muted">
+                                    Chưa có hình ảnh
+                                </span>
+                            </div>
+                        }
+
+                        <div class="public-menu-content">
+
+                            <div class="public-menu-category">
+                                @(item.Category ?? "Món ăn")
+                            </div>
+
+                            <h4 class="public-menu-name">
+                                @item.Name
+                            </h4>
+
+                            <p class="text-muted small">
+                                @(string.IsNullOrWhiteSpace(item.Description)
+                                    ? "Món ăn được phục vụ tại Tuấn Bảo Palace."
+                                    : item.Description)
+                            </p>
+
+                            <div class="public-menu-price">
+                                @item.Price.ToString("N0") VNĐ
+                            </div>
+
+                            @if (item.IsFeatured)
+                            {
+                                <span class="badge mt-2"
+                                      style="background:#D4AF55;color:#003C32">
+                                    ★ MÓN NỔI BẬT
+                                </span>
+                            }
+
+                        </div>
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="public-menu-empty">
+            <h5>Thực đơn đang được cập nhật</h5>
+            <p class="mb-0">
+                Nhà hàng sẽ sớm cập nhật thực đơn cho sự kiện này.
+            </p>
+        </div>
+    }
+
+</section>

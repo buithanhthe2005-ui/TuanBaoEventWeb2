@@ -1,0 +1,252 @@
+﻿
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - Tuan Bao Palace</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet" />
+
+    <link href="~/css/site.css" rel="stylesheet" asp-append-version="true" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          rel="stylesheet" />
+          <style>
+        .site-header .navbar-nav .nav-link,
+        .site-header .navbar-nav .nav-link-custom {
+            white-space: nowrap;
+            color: #FFFFFF !important;
+            font-size: 14px;
+            padding-left: 10px !important;
+            padding-right: 10px !important;
+        }
+
+        .site-header .navbar-brand,
+        .site-header .btn-outline-gold,
+        .site-header .btn-gold {
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .site-header .nav-user-email {
+            max-width: 175px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            font-size: 13px;
+            color: #E8D5A3 !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container">
+            <nav class="navbar navbar-expand-lg p-0">
+
+                <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                    <div class="brand-name">TUAN BAO PALACE</div>
+                    <div class="brand-subtitle">LUXURY EVENT & WEDDING</div>
+                </a>
+
+                <button class="navbar-toggler bg-light"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#mainNavbar">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-custom"
+                               asp-controller="Home" asp-action="Index">
+                                Trang chủ
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-custom"
+                               asp-controller="Home" asp-action="About">
+                                Giới thiệu
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-custom"
+                               asp-controller="Event" asp-action="Index">
+                                Sự kiện
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-custom"
+                               asp-controller="Menu" asp-action="Index">
+                                Thực đơn
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link nav-link-custom"
+                               asp-controller="Home" asp-action="Contact">
+                                Liên hệ
+                            </a>
+                        </li>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link nav-link-custom"
+                                   asp-controller="Booking"
+                                   asp-action="MyBookings">
+                                    Lịch sử đăng ký
+                                </a>
+                            </li>
+
+                            <li class="nav-item dropdown">
+                                <a class="nav-link nav-link-custom dropdown-toggle nav-user-email"
+                                   href="#"
+                                   role="button"
+                                   data-bs-toggle="dropdown"
+                                   aria-expanded="false"
+                                   title="@User.Identity.Name">
+                                    @User.Identity.Name
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-controller="Account"
+                                           asp-action="Profile">
+                                            Hồ sơ cá nhân
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item"
+                                           asp-controller="Account"
+                                           asp-action="ChangePassword">
+                                            Đổi mật khẩu
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+
+                            <li class="nav-item ms-lg-1">
+                                <form asp-controller="Account"
+                                      asp-action="Logout"
+                                      method="post"
+                                      class="d-inline">
+
+                                    <button type="submit"
+                                            class="btn btn-outline-gold btn-sm px-3 py-2">
+                                        ĐĂNG XUẤT
+                                    </button>
+
+                                </form>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link nav-link-custom"
+                                   asp-controller="Account"
+                                   asp-action="Login">
+                                    Đăng nhập
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link nav-link-custom"
+                                   asp-controller="Account"
+                                   asp-action="Register">
+                                    Đăng ký
+                                </a>
+                            </li>
+
+                            <li class="nav-item ms-lg-3">
+                                <a class="btn btn-gold"
+                                   asp-controller="Booking"
+                                   asp-action="Create">
+                                    ĐẶT TIỆC NGAY
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+
+    <main>
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="container mt-3">
+                <div class="alert alert-success alert-dismissible fade show"
+                     role="alert">
+
+                    @TempData["SuccessMessage"]
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="alert"
+                            aria-label="Đóng">
+                    </button>
+
+                </div>
+            </div>
+        }
+
+        @RenderBody()
+    </main>
+
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-4">
+
+                <div class="col-lg-4">
+                    <h5>TUAN BAO PALACE</h5>
+                    <p>
+                        Không gian tổ chức sự kiện sang trọng,
+                        ẩm thực tinh tế và dịch vụ chuyên nghiệp.
+                    </p>
+                </div>
+
+                <div class="col-lg-4">
+                    <h5>LIÊN KẾT</h5>
+                    <p><a asp-controller="Home" asp-action="Index">Trang chủ</a></p>
+                    <p><a asp-controller="Event" asp-action="Index">Sự kiện</a></p>
+                    <p><a asp-controller="Menu" asp-action="Index">Thực đơn</a></p>
+                </div>
+
+                <div class="col-lg-4">
+                    <h5>LIÊN HỆ</h5>
+                    <p>Hotline: 0934747602(Mr.Cường)</p>
+                    <p>Email: cuongdz69@gmail.com </p>
+                    <p>Địa chỉ: TDP Thủy Sơn 5,P.Thủy Nguyên,TP.Hải Phòng</p>
+                </div>
+
+            </div>
+
+            <hr class="border-light opacity-25" />
+
+            <p class="text-center mb-0">
+                © @DateTime.Now.Year Tuan Bao Palace. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+﻿@model TuanBaoEventWeb2.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Đăng ký tài khoản";
+}
+
+<section class="section-padding">
+    <div class="container">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8">
+
+                <div class="luxury-card p-4 p-md-5">
+
+                    <div class="text-center mb-4">
+                        <div style="color:#B38C35;letter-spacing:3px;">
+                            TUAN BAO PALACE
+                        </div>
+
+                        <h2 class="section-title mt-2">
+                            Tạo tài khoản
+                        </h2>
+
+                        <p class="text-secondary">
+                            Đăng ký để trải nghiệm dịch vụ của chúng tôi.
+                        </p>
+                    </div>
+
+                    <form asp-action="Register"
+                          asp-controller="Account"
+                          method="post">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="FullName"
+                                   class="form-label fw-semibold"></label>
+
+                            <input asp-for="FullName"
+                                   class="form-control"
+                                   placeholder="Nhập họ và tên" />
+
+                            <span asp-validation-for="FullName"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email"
+                                   class="form-label fw-semibold"></label>
+
+                            <input asp-for="Email"
+                                   class="form-control"
+                                   placeholder="example@gmail.com" />
+
+                            <span asp-validation-for="Email"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="PhoneNumber"
+                                   class="form-label fw-semibold"></label>
+
+                            <input asp-for="PhoneNumber"
+                                   class="form-control"
+                                   placeholder="Nhập số điện thoại" />
+
+                            <span asp-validation-for="PhoneNumber"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password"
+                                   class="form-label fw-semibold"></label>
+
+                            <input asp-for="Password"
+                                   class="form-control"
+                                   placeholder="Tối thiểu 8 ký tự" />
+
+                            <span asp-validation-for="Password"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="ConfirmPassword"
+                                   class="form-label fw-semibold"></label>
+
+                            <input asp-for="ConfirmPassword"
+                                   class="form-control"
+                                   placeholder="Nhập lại mật khẩu" />
+
+                            <span asp-validation-for="ConfirmPassword"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-gold w-100">
+                            ĐĂNG KÝ TÀI KHOẢN
+                        </button>
+
+                    </form>
+
+                    <div class="text-center mt-4">
+                        Đã có tài khoản?
+                        <a asp-controller="Account"
+                           asp-action="Login"
+                           style="color:#B38C35;font-weight:700;">
+                            Đăng nhập
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

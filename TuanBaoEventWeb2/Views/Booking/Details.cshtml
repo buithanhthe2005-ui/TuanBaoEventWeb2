@@ -1,0 +1,255 @@
+﻿
+@model TuanBaoEventWeb2.ViewModels.MyBookingViewModel
+
+@{
+    ViewData["Title"] = "Chi tiết đăng ký";
+
+    var booking = Model.Booking;
+}
+
+<div class="booking-detail-page">
+    <div class="booking-detail-container">
+
+        <div class="booking-detail-heading">
+            <span>TUAN BAO PALACE</span>
+            <h1>Chi tiết đăng ký sự kiện</h1>
+            <p>Thông tin chi tiết yêu cầu đăng ký của bạn</p>
+        </div>
+
+        <div class="booking-detail-card">
+            @if (TempData["BookingSuccess"] != null)
+{
+    <div class="booking-cancel-alert success">
+        @TempData["BookingSuccess"]
+    </div>
+}
+
+@if (TempData["BookingError"] != null)
+{
+    <div class="booking-cancel-alert error">
+        @TempData["BookingError"]
+    </div>
+}
+
+            <div class="booking-detail-top">
+                <div>
+                    <span class="booking-detail-label">
+                        MÃ ĐĂNG KÝ
+                    </span>
+
+                    <h2>#@booking.Id</h2>
+                </div>
+
+                @if (booking.Status == "Đã xác nhận")
+                {
+                    <span class="booking-detail-status confirmed">
+                        Đã xác nhận
+                    </span>
+                }
+                else if (booking.Status == "Đã hủy")
+                {
+                    <span class="booking-detail-status cancelled">
+                        Đã hủy
+                    </span>
+                }
+                else
+                {
+                    <span class="booking-detail-status pending">
+                        @booking.Status
+                    </span>
+                }
+            </div>
+
+            <hr />
+
+            <section class="booking-detail-section">
+                <h3>Thông tin khách hàng</h3>
+
+                <div class="booking-detail-grid">
+                    <div>
+                        <span>Họ và tên</span>
+                        <strong>@booking.FullName</strong>
+                    </div>
+
+                    <div>
+                        <span>Số điện thoại</span>
+                        <strong>@booking.Phone</strong>
+                    </div>
+
+                    <div>
+                        <span>Email</span>
+                        <strong>@booking.Email</strong>
+                    </div>
+
+                    <div>
+                        <span>Số lượng khách</span>
+                        <strong>@booking.NumberOfGuests người</strong>
+                    </div>
+                </div>
+            </section>
+
+            <hr />
+
+            <section class="booking-detail-section">
+                <h3>Thông tin sự kiện</h3>
+
+                @if (booking.Event != null)
+                {
+                    <div class="booking-detail-grid">
+                        <div>
+                            <span>Tên sự kiện</span>
+                            <strong>@booking.Event.Name</strong>
+                        </div>
+
+                        <div>
+                            <span>Ngày tổ chức</span>
+                            <strong>
+                                @booking.Event.EventDate.ToString("dd/MM/yyyy HH:mm")
+                            </strong>
+                        </div>
+                    </div>
+
+                    <a asp-controller="Event"
+                       asp-action="Details"
+                       asp-route-id="@booking.EventId"
+                       class="booking-detail-event-link">
+                        Xem trang sự kiện
+                    </a>
+                }
+                else
+                {
+                    <p class="text-muted">
+                        Thông tin sự kiện hiện không còn khả dụng.
+                    </p>
+                }
+            </section>
+
+            <hr />
+
+            <section class="booking-detail-section">
+                <h3>Thông tin đăng ký</h3>
+
+                <div class="booking-detail-grid">
+                    <div>
+                        <span>Ngày đăng ký</span>
+                        <strong>
+                            @booking.BookingDate.ToString("dd/MM/yyyy HH:mm")
+                        </strong>
+                    </div>
+
+                    <div>
+                        <span>Trạng thái</span>
+                        <strong>@booking.Status</strong>
+                    </div>
+                </div>
+
+                <div class="booking-detail-note">
+                    <span>Ghi chú</span>
+                    <p>
+                        @(string.IsNullOrWhiteSpace(booking.Note)
+                            ? "Không có ghi chú."
+                            : booking.Note)
+                    </p>
+                </div>
+            </section>
+
+            <hr />
+
+            <section class="booking-detail-section">
+                <h3>Thực đơn sự kiện</h3>
+
+                @if (Model.Menus != null && Model.Menus.Any())
+                {
+                    <div class="booking-detail-menu-grid">
+                        @foreach (var menu in Model.Menus)
+                        {
+                            <div class="booking-detail-menu-card">
+
+                                @if (!string.IsNullOrEmpty(menu.ImageUrl))
+                                {
+                                    <img src="@menu.ImageUrl"
+                                         alt="@menu.Name" />
+                                }
+                                else
+                                {
+                                    <div class="booking-detail-menu-no-image">
+                                        Chưa có hình ảnh
+                                    </div>
+                                }
+
+                                <div class="booking-detail-menu-content">
+
+                                    @if (menu.IsFeatured)
+                                    {
+                                        <span class="booking-detail-featured">
+                                            MÓN NỔI BẬT
+                                        </span>
+                                    }
+
+                                    <h4>@menu.Name</h4>
+
+                                    <p>@menu.Category</p>
+
+                                    <strong>
+                                        @menu.Price.ToString("N0") VNĐ
+                                    </strong>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <p class="booking-detail-empty-menu">
+                        Sự kiện hiện chưa có thực đơn hoặc thực đơn đang được cập nhật.
+                    </p>
+                }
+            </section>
+
+          
+<div class="booking-detail-actions">
+
+    <a asp-controller="Booking"
+       asp-action="MyBookings"
+       class="booking-detail-back">
+        ← Quay lại lịch sử đăng ký
+    </a>
+
+    @if (booking.Status == "Chờ duyệt")
+    {
+        <form asp-controller="Booking"
+              asp-action="Cancel"
+              asp-route-id="@booking.Id"
+              method="post"
+              onsubmit="return confirm('Bạn có chắc chắn muốn hủy đăng ký sự kiện này không?');">
+
+            @Html.AntiForgeryToken()
+
+            <button type="submit"
+                    class="booking-cancel-btn">
+                Hủy đăng ký
+            </button>
+        </form>
+    }
+    else if (booking.Status == "Đã xác nhận")
+    {
+        <span class="booking-cancel-disabled">
+            Đăng ký đã được xác nhận, không thể tự hủy.
+        </span>
+    }
+    else if (booking.Status == "Đã hủy")
+    {
+        <span class="booking-cancel-disabled">
+            Đăng ký này đã được hủy.
+        </span>
+    }
+
+</div>
+        </div>
+
+        <div class="booking-detail-footer">
+            TUAN BAO PALACE · EVENT MANAGEMENT SYSTEM
+        </div>
+
+    </div>
+</div>

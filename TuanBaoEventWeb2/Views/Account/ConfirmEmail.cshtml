@@ -1,0 +1,51 @@
+﻿@{
+    ViewData["Title"] = "Kết quả xác thực email";
+    bool isSuccess = ViewBag.IsSuccess == true;
+}
+
+<section class="section-padding">
+    <div class="container">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+
+                <div class="luxury-card text-center p-5">
+
+                    @if (isSuccess)
+                    {
+                        <div style="font-size:65px;color:#16865B;">
+                            ✓
+                        </div>
+
+                        <h2 class="section-title mt-3">
+                            Xác thực thành công!
+                        </h2>
+                    }
+                    else
+                    {
+                        <div style="font-size:65px;color:#D94B4B;">
+                            !
+                        </div>
+
+                        <h2 class="section-title mt-3">
+                            Không thể xác thực email
+                        </h2>
+                    }
+
+                    <p class="text-secondary">
+                        @ViewBag.Message
+                    </p>
+
+                    <a asp-controller="Account"
+                       asp-action="Login"
+                       class="btn btn-gold mt-3">
+                        ĐẾN TRANG ĐĂNG NHẬP
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>

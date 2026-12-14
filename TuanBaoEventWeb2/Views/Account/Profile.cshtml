@@ -1,0 +1,107 @@
+﻿
+@model TuanBaoEventWeb2.ViewModels.ProfileViewModel
+
+@{
+    ViewData["Title"] = "Hồ sơ cá nhân";
+}
+
+<section class="section-padding">
+    <div class="container">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <div class="luxury-card p-4 p-md-5">
+
+                    <div class="text-center mb-4">
+                        <div style="color:#B38C35;letter-spacing:3px;">
+                            TUAN BAO PALACE
+                        </div>
+
+                        <h2 class="section-title mt-2">
+                            Hồ sơ cá nhân
+                        </h2>
+
+                        <p class="text-secondary">
+                            Quản lý thông tin tài khoản của bạn.
+                        </p>
+                    </div>
+
+                    <form asp-controller="Account"
+                          asp-action="Profile"
+                          method="post">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="FullName"
+                                   class="form-label fw-semibold"></label>
+
+                            <input asp-for="FullName"
+                                   class="form-control" />
+
+                            <span asp-validation-for="FullName"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email"
+                                   class="form-label fw-semibold"></label>
+
+                            <input asp-for="Email"
+                                   class="form-control"
+                                   readonly />
+
+                            <small class="text-secondary">
+                                Email đăng nhập hiện chưa thể thay đổi tại đây.
+                            </small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="PhoneNumber"
+                                   class="form-label fw-semibold"></label>
+
+                            <input asp-for="PhoneNumber"
+                                   class="form-control" />
+
+                            <span asp-validation-for="PhoneNumber"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="CreatedAt"
+                                   class="form-label fw-semibold"></label>
+
+                            <input value="@Model.CreatedAt.ToString("dd/MM/yyyy HH:mm")"
+                                   class="form-control"
+                                   readonly />
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-gold w-100">
+                            LƯU THAY ĐỔI
+                        </button>
+
+                    </form>
+
+                    <div class="text-center mt-4">
+                        <a asp-controller="Account"
+                           asp-action="ChangePassword"
+                           style="color:#B38C35;font-weight:700;">
+                            Đổi mật khẩu
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

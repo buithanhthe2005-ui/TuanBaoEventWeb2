@@ -1,0 +1,477 @@
+﻿
+@model TuanBaoEventWeb2.Models.Event
+
+@{
+    ViewData["Title"] = "Thêm sự kiện";
+}
+
+<style>
+    .event-form-page {
+        max-width: 1150px;
+        margin: 0 auto;
+    }
+
+    .event-form-back {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        color: #14594B;
+        font-size: 12px;
+        font-weight: 700;
+        text-decoration: none;
+    }
+
+    .event-form-back:hover {
+        color: #A77D27;
+    }
+
+    .event-form-eyebrow {
+        color: #A77D27;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 1.6px;
+    }
+
+    .event-form-heading h1 {
+        color: #173B32;
+        font-size: 28px;
+        font-weight: 800;
+        margin: 9px 0;
+    }
+
+    .event-form-heading p {
+        color: #89928C;
+        font-size: 13px;
+    }
+
+    .event-form-card {
+        background: white;
+        border: 1px solid #E8EAE4;
+        border-radius: 13px;
+        box-shadow: 0 5px 22px rgba(20,40,30,.05);
+        overflow: hidden;
+    }
+
+    .event-form-card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 19px 24px;
+        border-bottom: 1px solid #E8EAE4;
+        background: #fff;
+    }
+
+    .event-form-header-icon {
+        width: 39px;
+        height: 39px;
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+        background: #F5EEDC;
+        color: #A77D27;
+        font-size: 19px;
+    }
+
+    .event-form-card-header h2 {
+        color: #173B32;
+        font-size: 15px;
+        font-weight: 800;
+        margin: 0;
+    }
+
+    .event-form-card-header p {
+        color: #89928C;
+        font-size: 11px;
+        margin: 4px 0 0;
+    }
+
+    .event-form-body {
+        padding: 26px;
+    }
+
+    .event-form-section-title {
+        color: #14594B;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .5px;
+        margin: 0 0 17px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #EEF0EB;
+    }
+
+    .event-form-label {
+        display: block;
+        color: #39443E;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .event-form-control {
+        width: 100%;
+        min-height: 44px;
+        border: 1px solid #DDE2DC;
+        border-radius: 7px;
+        padding: 10px 12px;
+        color: #39443E;
+        font-family: inherit;
+        font-size: 12px;
+        background-color: white;
+        box-shadow: none !important;
+    }
+
+    .event-form-control:focus {
+        border-color: #D4AF55;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(212,175,85,.12) !important;
+    }
+
+    textarea.event-form-control {
+        min-height: 135px;
+        resize: vertical;
+    }
+
+    .event-form-control::placeholder {
+        color: #A3AAA5;
+    }
+
+    .event-form-input-group .input-group-text {
+        background: #F5F6F3;
+        border-color: #DDE2DC;
+        color: #68716B;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .event-form-hint {
+        display: block;
+        color: #89928C;
+        font-size: 10px;
+        line-height: 1.6;
+        margin-top: 7px;
+    }
+
+    .event-form-error {
+        display: block;
+        color: #C0473D;
+        font-size: 11px;
+        margin-top: 5px;
+    }
+
+    .event-upload-box {
+        border: 1px dashed #C9D3CA;
+        background: #FAFBF8;
+        border-radius: 10px;
+        padding: 19px;
+    }
+
+    .event-upload-box input[type="file"] {
+        background: white;
+    }
+
+    .event-image-preview {
+        display: none;
+        width: 100%;
+        max-width: 340px;
+        max-height: 220px;
+        object-fit: cover;
+        border: 1px solid #E3E7DF;
+        border-radius: 9px;
+        margin-top: 15px;
+    }
+
+    .event-featured-box {
+        padding: 17px;
+        background: #FAF8F1;
+        border: 1px solid #EEE5CD;
+        border-radius: 9px;
+    }
+
+    .event-featured-box .form-check-input {
+        cursor: pointer;
+        width: 38px;
+        height: 20px;
+    }
+
+    .event-featured-box .form-check-input:checked {
+        background-color: #14594B;
+        border-color: #14594B;
+    }
+
+    .event-featured-box .form-check-label {
+        color: #39443E;
+        font-size: 12px;
+    }
+
+    .event-form-footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 10px;
+        padding-top: 22px;
+        margin-top: 24px;
+        border-top: 1px solid #EEF0EB;
+    }
+
+    .event-form-cancel,
+    .event-form-submit {
+        min-height: 43px;
+        padding: 0 22px;
+        border-radius: 7px;
+        font-size: 12px;
+        font-weight: 800;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        text-decoration: none;
+        transition: .2s;
+    }
+
+    .event-form-cancel {
+        color: #65716A;
+        background: white;
+        border: 1px solid #DDE2DC;
+    }
+
+    .event-form-cancel:hover {
+        color: #003C32;
+        background: #F3F5F1;
+    }
+
+    .event-form-submit {
+        color: #173B32;
+        background: #D4AF55;
+        border: 1px solid #D4AF55;
+        cursor: pointer;
+    }
+
+    .event-form-submit:hover {
+        color: white;
+        background: #A77D27;
+        border-color: #A77D27;
+        transform: translateY(-1px);
+    }
+
+    @@media (max-width: 600px) {
+        .event-form-heading h1 { font-size: 23px; }
+        .event-form-body { padding: 17px; }
+        .event-form-card-header { padding: 16px; }
+        .event-form-footer > * { flex: 1 1 100%; }
+    }
+</style>
+
+<div class="event-form-page">
+
+    <div class="mb-4">
+        <a asp-controller="AdminEvent"
+           asp-action="Index"
+           class="event-form-back">
+            ← Quay lại danh sách sự kiện
+        </a>
+
+        <div class="event-form-heading mt-3">
+            <div class="event-form-eyebrow">
+                TUAN BAO PALACE / EVENT MANAGEMENT
+            </div>
+
+            <h1>Thêm sự kiện mới</h1>
+
+            <p class="mb-0">
+                Nhập thông tin để tạo sự kiện mới cho nhà hàng.
+            </p>
+        </div>
+    </div>
+
+    <div class="event-form-card">
+
+        <div class="event-form-card-header">
+            <div class="event-form-header-icon">✦</div>
+            <div>
+                <h2>Thông tin sự kiện</h2>
+                <p>Vui lòng điền đầy đủ thông tin bên dưới</p>
+            </div>
+        </div>
+
+        <div class="event-form-body">
+
+            <form asp-controller="AdminEvent"
+                  asp-action="Create"
+                  method="post"
+                  enctype="multipart/form-data">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="alert alert-danger"
+                     role="alert">
+                </div>
+
+                <h3 class="event-form-section-title">THÔNG TIN CƠ BẢN</h3>
+
+                <div class="row g-4">
+
+                    <div class="col-md-6">
+                        <label asp-for="Name" class="event-form-label"></label>
+                        <input asp-for="Name"
+                               class="event-form-control"
+                               placeholder="Ví dụ: Tiệc cưới mùa thu" />
+                        <span asp-validation-for="Name" class="event-form-error"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Category" class="event-form-label"></label>
+                        <select asp-for="Category" class="event-form-control">
+                            <option value="">-- Chọn loại sự kiện --</option>
+                            <option value="Tiệc cưới">Tiệc cưới</option>
+                            <option value="Hội nghị">Hội nghị</option>
+                            <option value="Sinh nhật">Sinh nhật</option>
+                            <option value="Tiệc công ty">Tiệc công ty</option>
+                            <option value="Sự kiện khác">Sự kiện khác</option>
+                        </select>
+                        <span asp-validation-for="Category" class="event-form-error"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Location" class="event-form-label"></label>
+                        <input asp-for="Location"
+                               class="event-form-control"
+                               placeholder="Nhập địa điểm tổ chức" />
+                        <span asp-validation-for="Location" class="event-form-error"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="EventDate" class="event-form-label"></label>
+                        <input asp-for="EventDate"
+                               type="datetime-local"
+                               class="event-form-control" />
+                        <span asp-validation-for="EventDate" class="event-form-error"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="MaxGuests" class="event-form-label"></label>
+                        <input asp-for="MaxGuests"
+                               type="number"
+                               min="1"
+                               max="10000"
+                               class="event-form-control"
+                               placeholder="Ví dụ: 300" />
+                        <span asp-validation-for="MaxGuests" class="event-form-error"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label asp-for="Price" class="event-form-label"></label>
+                        <div class="input-group event-form-input-group">
+                            <input asp-for="Price"
+                                   type="number"
+                                   min="0"
+                                   step="1000"
+                                   class="event-form-control"
+                                   placeholder="Nhập giá sự kiện" />
+                            <span class="input-group-text">VNĐ</span>
+                        </div>
+                        <span asp-validation-for="Price" class="event-form-error"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="Description" class="event-form-label"></label>
+                        <textarea asp-for="Description"
+                                  class="event-form-control"
+                                  rows="5"
+                                  placeholder="Nhập nội dung giới thiệu sự kiện..."></textarea>
+                        <span asp-validation-for="Description" class="event-form-error"></span>
+                    </div>
+                </div>
+
+                <h3 class="event-form-section-title mt-4">HÌNH ẢNH SỰ KIỆN</h3>
+
+                <div class="event-upload-box">
+                    <label for="ImageFile" class="event-form-label">
+                        Chọn ảnh đại diện sự kiện
+                    </label>
+
+                    <input type="file"
+                           id="ImageFile"
+                           name="ImageFile"
+                           class="form-control event-form-control"
+                           accept=".jpg,.jpeg,.png,.webp" />
+
+                    <small class="event-form-hint">
+                        Hỗ trợ JPG, JPEG, PNG, WEBP. Dung lượng tối đa 5MB.
+                    </small>
+
+                    <span class="event-form-error d-block">
+                        @Html.ValidationMessage("ImageFile")
+                    </span>
+
+                    <img id="eventImagePreview"
+                         src="#"
+                         alt="Ảnh xem trước"
+                         class="event-image-preview" />
+                </div>
+
+                <h3 class="event-form-section-title mt-4">THIẾT LẬP HIỂN THỊ</h3>
+
+                <div class="event-featured-box">
+                    <div class="form-check form-switch">
+                        <input asp-for="IsFeatured" class="form-check-input" type="checkbox" />
+                        <label asp-for="IsFeatured" class="form-check-label fw-semibold"></label>
+                    </div>
+                    <small class="event-form-hint">
+                        Bật tùy chọn này nếu muốn đánh dấu sự kiện nổi bật.
+                    </small>
+                </div>
+
+                <div class="event-form-footer">
+                    <a asp-controller="AdminEvent"
+                       asp-action="Index"
+                       class="event-form-cancel">
+                        Hủy
+                    </a>
+
+                    <button type="submit" class="event-form-submit">
+                        ✓ Lưu sự kiện
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        const imageInput = document.getElementById("ImageFile");
+        const preview = document.getElementById("eventImagePreview");
+
+        imageInput.addEventListener("change", function (event) {
+            const file = event.target.files[0];
+
+            if (!file) {
+                preview.style.display = "none";
+                preview.src = "#";
+                return;
+            }
+
+            const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+            if (!allowedTypes.includes(file.type)) {
+                alert("Vui lòng chọn ảnh JPG, PNG hoặc WEBP.");
+                event.target.value = "";
+                preview.style.display = "none";
+                return;
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+                alert("Ảnh không được vượt quá 5MB.");
+                event.target.value = "";
+                preview.style.display = "none";
+                return;
+            }
+
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = "block";
+        });
+    </script>
+}

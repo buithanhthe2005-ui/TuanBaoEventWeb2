@@ -1,0 +1,109 @@
+﻿@model TuanBaoEventWeb2.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<section class="section-padding">
+    <div class="container">
+
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-7">
+
+                <div class="luxury-card p-4 p-md-5">
+
+                    <div class="text-center mb-4">
+                        <div style="color:#B38C35;letter-spacing:3px;">
+                            TUAN BAO PALACE
+                        </div>
+
+                        <h2 class="section-title mt-2">
+                            Đăng nhập
+                        </h2>
+
+                        <p class="text-secondary">
+                            Chào mừng bạn quay trở lại!
+                        </p>
+                    </div>
+
+                    <form asp-controller="Account"
+                          asp-action="Login"
+                          asp-route-returnUrl="@ViewData["ReturnUrl"]"
+                          method="post">
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Email"
+                                   class="form-label fw-semibold"></label>
+
+                            <input asp-for="Email"
+                                   class="form-control"
+                                   placeholder="Nhập địa chỉ email" />
+
+                            <span asp-validation-for="Email"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password"
+                                   class="form-label fw-semibold"></label>
+
+                            <input asp-for="Password"
+                                   class="form-control"
+                                   placeholder="Nhập mật khẩu" />
+
+                            <span asp-validation-for="Password"
+                                  class="text-danger"></span>
+                        </div>
+
+                        <div class="d-flex justify-content-between
+                            align-items-center mb-4">
+
+                            <div class="form-check">
+                                <input asp-for="RememberMe"
+                                       class="form-check-input" />
+
+                                <label asp-for="RememberMe"
+                                       class="form-check-label">
+                                </label>
+                            </div>
+
+                            <a asp-controller="Account"
+                               asp-action="ForgotPassword"
+                               style="color:#B38C35;">
+                                Quên mật khẩu?
+                            </a>
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-gold w-100">
+                            ĐĂNG NHẬP
+                        </button>
+
+                    </form>
+
+                    <div class="text-center mt-4">
+                        Chưa có tài khoản?
+
+                        <a asp-controller="Account"
+                           asp-action="Register"
+                           style="color:#B38C35;font-weight:700;">
+                            Đăng ký ngay
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

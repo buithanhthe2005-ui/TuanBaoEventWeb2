@@ -1,0 +1,449 @@
+﻿
+@model IEnumerable<TuanBaoEventWeb2.Models.Event>
+
+@{
+    ViewData["Title"] = "Quản lý sự kiện";
+
+    var categories = ViewBag.Categories as IEnumerable<string>
+        ?? Enumerable.Empty<string>();
+}
+
+<style>
+    .admin-event-page { max-width: 1600px; }
+
+    .event-eyebrow {
+        color: #A77D27;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+    }
+
+    .event-heading h1 {
+        color: #252B29;
+        font-size: 29px;
+        font-weight: 800;
+        margin: 9px 0;
+    }
+
+    .event-heading p {
+        color: #777F7B;
+        font-size: 14px;
+    }
+
+    .btn-event-gold {
+        background: #D4AF55;
+        color: #173B32;
+        border: 1px solid #D4AF55;
+        border-radius: 8px;
+        padding: 11px 19px;
+        font-weight: 700;
+        font-size: 13px;
+        text-decoration: none;
+        transition: .2s;
+    }
+
+    .btn-event-gold:hover {
+        background: #B99038;
+        border-color: #B99038;
+        color: white;
+        transform: translateY(-1px);
+    }
+
+    .event-panel {
+        background: white;
+        border: 1px solid #E8EAE4;
+        border-radius: 13px;
+        box-shadow: 0 4px 18px rgba(20,40,30,.045);
+        overflow: hidden;
+    }
+
+    .event-panel .card-body { padding: 22px; }
+
+    .event-label {
+        color: #39443E;
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .event-control {
+        min-height: 43px;
+        border: 1px solid #DDE2DC;
+        border-radius: 7px;
+        font-size: 13px;
+        box-shadow: none !important;
+    }
+
+    .event-control:focus {
+        border-color: #D4AF55;
+    }
+
+    .btn-event-search {
+        background: #003C32;
+        color: white;
+        border: 1px solid #003C32;
+        border-radius: 7px;
+        min-height: 43px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .btn-event-search:hover {
+        background: #14594B;
+        color: white;
+    }
+
+    .btn-event-reset {
+        min-height: 43px;
+        border-radius: 7px;
+        font-size: 12px;
+        display: inline-flex;
+        align-items: center;
+    }
+
+    .event-panel-heading {
+        padding: 19px 22px;
+        border-bottom: 1px solid #E8EAE4;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .event-panel-heading h2 {
+        font-size: 16px;
+        font-weight: 800;
+        margin: 0;
+        color: #173B32;
+    }
+
+    .event-count {
+        background: #F4EBD5;
+        color: #8D6A24;
+        padding: 7px 12px;
+        border-radius: 30px;
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+    .event-table { min-width: 1000px; }
+
+    .event-table thead th {
+        background: #F4F6F2;
+        color: #53635B;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        font-weight: 800;
+        padding: 15px 12px;
+        border-bottom: 1px solid #E6E9E2;
+        white-space: nowrap;
+    }
+
+    .event-table tbody td {
+        padding: 14px 12px;
+        font-size: 12px;
+        color: #48534D;
+        border-bottom: 1px solid #EEF0EB;
+    }
+
+    .event-table tbody tr:hover { background: #FBFAF5; }
+
+    .event-thumb {
+        width: 76px;
+        height: 55px;
+        object-fit: cover;
+        border-radius: 7px;
+        border: 1px solid #E8EAE4;
+    }
+
+    .event-no-image {
+        width: 76px;
+        height: 55px;
+        border-radius: 7px;
+        background: #F1F3EF;
+        color: #89928C;
+        display: grid;
+        place-items: center;
+        font-size: 10px;
+        text-align: center;
+    }
+
+    .event-name {
+        color: #173B32;
+        font-weight: 800;
+        font-size: 13px;
+        max-width: 190px;
+    }
+
+    .event-meta {
+        display: block;
+        color: #929A94;
+        font-size: 10px;
+        margin-top: 5px;
+    }
+
+    .event-category {
+        display: inline-block;
+        background: #EDF4EF;
+        color: #14594B;
+        padding: 6px 9px;
+        border-radius: 5px;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .event-featured {
+        background: #F8EFCF;
+        color: #916D20;
+        padding: 6px 9px;
+        border-radius: 5px;
+        font-size: 10px;
+        font-weight: 800;
+    }
+
+    .event-normal {
+        background: #EEF0ED;
+        color: #69736D;
+        padding: 6px 9px;
+        border-radius: 5px;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .btn-event-edit,
+    .btn-event-delete {
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        padding: 7px 11px;
+    }
+
+    .btn-event-edit {
+        background: #EAF2ED;
+        color: #14594B;
+        border: 1px solid #D5E5DA;
+    }
+
+    .btn-event-edit:hover {
+        background: #14594B;
+        color: white;
+    }
+
+    .btn-event-delete {
+        background: #FFF0ED;
+        color: #B64B3F;
+        border: 1px solid #F4D5D0;
+    }
+
+    .btn-event-delete:hover {
+        background: #B64B3F;
+        color: white;
+    }
+
+    .event-empty {
+        padding: 55px 20px !important;
+        text-align: center;
+    }
+
+    .event-empty-icon {
+        font-size: 35px;
+        color: #D4AF55;
+        margin-bottom: 12px;
+    }
+
+    @@media (max-width: 700px) {
+        .event-heading h1 { font-size: 23px; }
+        .event-panel .card-body { padding: 15px; }
+        .event-panel-heading { padding: 16px; }
+    }
+</style>
+
+<div class="admin-event-page">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div class="event-heading">
+            <div class="event-eyebrow">TUAN BAO PALACE / ADMINISTRATION</div>
+            <h1>Quản lý sự kiện</h1>
+            <p class="mb-0">Quản lý danh sách và thông tin các sự kiện của nhà hàng.</p>
+        </div>
+
+        <a asp-controller="AdminEvent" asp-action="Create" class="btn-event-gold">
+            + Thêm sự kiện
+        </a>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show rounded-3" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Đóng"></button>
+        </div>
+    }
+
+    <div class="card event-panel mb-4">
+        <div class="card-body">
+            <form asp-controller="AdminEvent" asp-action="Index" method="get">
+                <div class="row g-3 align-items-end">
+                    <div class="col-lg-6">
+                        <label class="event-label">Tìm kiếm sự kiện</label>
+                        <input type="text"
+                               name="search"
+                               value="@ViewBag.Search"
+                               class="form-control event-control"
+                               placeholder="Nhập tên sự kiện hoặc địa điểm..." />
+                    </div>
+
+                    <div class="col-lg-3">
+                        <label class="event-label">Loại sự kiện</label>
+                        <select name="category" class="form-select event-control">
+                            <option value="">Tất cả loại sự kiện</option>
+                            @foreach (var item in categories)
+                            {
+                                if ((string?)ViewBag.Category == item)
+                                {
+                                    <option value="@item" selected>@item</option>
+                                }
+                                else
+                                {
+                                    <option value="@item">@item</option>
+                                }
+                            }
+                        </select>
+                    </div>
+
+                    <div class="col-lg-3 d-flex gap-2">
+                        <button type="submit" class="btn btn-event-search flex-grow-1">
+                            Tìm kiếm
+                        </button>
+                        <a asp-controller="AdminEvent"
+                           asp-action="Index"
+                           class="btn btn-outline-secondary btn-event-reset">
+                            Đặt lại
+                        </a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card event-panel">
+        <div class="event-panel-heading">
+            <h2>Danh sách sự kiện</h2>
+            <span class="event-count">@Model.Count() sự kiện</span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table event-table align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th class="ps-4">Ảnh</th>
+                        <th>Tên sự kiện</th>
+                        <th>Loại sự kiện</th>
+                        <th>Ngày tổ chức</th>
+                        <th>Địa điểm</th>
+                        <th>Giá</th>
+                        <th>Trạng thái</th>
+                        <th class="text-center">Thao tác</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="ps-4">
+                                    @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                                    {
+                                        <img src="@item.ImageUrl" alt="@item.Name" class="event-thumb" />
+                                    }
+                                    else
+                                    {
+                                        <div class="event-no-image">Chưa có ảnh</div>
+                                    }
+                                </td>
+
+                                <td>
+                                    <div class="event-name">@item.Name</div>
+                                    <span class="event-meta">Mã sự kiện: #@item.Id</span>
+                                </td>
+
+                                <td>
+                                    <span class="event-category">
+                                        @(string.IsNullOrWhiteSpace(item.Category) ? "Chưa phân loại" : item.Category)
+                                    </span>
+                                </td>
+
+                                <td class="text-nowrap">
+                                    @item.EventDate.ToString("dd/MM/yyyy")
+                                    <span class="event-meta">@item.EventDate.ToString("HH:mm")</span>
+                                </td>
+
+                                <td>@item.Location</td>
+
+                                <td class="fw-bold text-nowrap">
+                                    @item.Price.ToString("N0") đ
+                                </td>
+
+                                <td>
+                                    @if (item.IsFeatured)
+                                    {
+                                        <span class="event-featured">Nổi bật</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="event-normal">Thông thường</span>
+                                    }
+                                </td>
+                                <a asp-controller="AdminEventMenu"
+                                   asp-action="Index"
+                                   asp-route-eventId="@item.Id"
+                                   class="btn btn-sm btn-outline-success">
+                                    Quản lý thực đơn
+                                </a>
+                                <td>
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <a asp-controller="AdminEvent"
+                                           asp-action="Edit"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-sm btn-event-edit">
+                                            Sửa
+                                        </a>
+
+                                        <form asp-controller="AdminEvent"
+                                              asp-action="Delete"
+                                              asp-route-id="@item.Id"
+                                              method="post"
+                                              onsubmit="return confirm('Bạn có chắc chắn muốn xóa sự kiện này không?');">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-event-delete">
+                                                Xóa
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="event-empty">
+                                <div class="event-empty-icon">✦</div>
+                                <h5 class="fw-bold">Chưa có sự kiện nào</h5>
+                                <p class="text-muted small">Hãy thêm sự kiện đầu tiên cho Tuấn Bảo Palace.</p>
+                                <a asp-controller="AdminEvent"
+                                   asp-action="Create"
+                                   class="btn-event-gold">
+                                    + Thêm sự kiện
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,300 @@
+﻿
+@model TuanBaoEventWeb2.ViewModels.BookingViewModel
+
+@{
+    ViewData["Title"] = "Đăng ký sự kiện";
+}
+
+<div class="booking-page">
+    <div class="booking-container">
+
+        <div class="booking-heading">
+            <span class="booking-eyebrow">TUAN BAO PALACE</span>
+            <h1>Đăng ký sự kiện</h1>
+            <p>Hãy để chúng tôi đồng hành cùng những khoảnh khắc đáng nhớ của bạn.</p>
+        </div>
+
+        @if (TempData["BookingSuccess"] != null)
+        {
+            <div class="alert alert-success booking-alert">
+                <strong>Thành công!</strong>
+                @TempData["BookingSuccess"]
+            </div>
+        }
+
+        <div class="booking-card">
+
+            <div class="booking-card-header">
+                <div>
+                    <h2>Thông tin đăng ký</h2>
+                    <p>Vui lòng điền đầy đủ thông tin bên dưới</p>
+                </div>
+                <span class="booking-icon">✦</span>
+            </div>
+            @{
+    var eventMenus = ViewBag.EventMenus
+        as IEnumerable<TuanBaoEventWeb2.Models.Menu>;
+}
+
+<section class="booking-menu-section">
+    <div class="booking-menu-heading">
+        <h2>Thực đơn dành cho sự kiện</h2>
+        <p>Khám phá các món ăn được chuẩn bị cho sự kiện này</p>
+    </div>
+
+    @if (eventMenus != null && eventMenus.Any())
+    {
+        <div class="booking-menu-grid">
+            @foreach (var menu in eventMenus)
+            {
+                <div class="booking-menu-card">
+
+                    @if (!string.IsNullOrEmpty(menu.ImageUrl))
+                    {
+                        <img src="@menu.ImageUrl"
+                             alt="@menu.Name" />
+                    }
+                    else
+                    {
+                        <div class="booking-menu-no-image">
+                            Chưa có hình ảnh
+                        </div>
+                    }
+
+                    <div class="booking-menu-content">
+
+                        @if (menu.IsFeatured)
+                        {
+                            <span class="booking-menu-featured">
+                                MÓN NỔI BẬT
+                            </span>
+                        }
+
+                        <h3>@menu.Name</h3>
+
+                        <p class="booking-menu-category">
+                            @menu.Category
+                        </p>
+
+                        <p>@menu.Description</p>
+
+                        <strong>
+                            @menu.Price.ToString("N0") VNĐ
+                        </strong>
+
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="booking-menu-empty">
+            Thực đơn của sự kiện hiện đang được cập nhật.
+        </div>
+    }
+</section>
+            <form asp-controller="Booking"
+                  asp-action="Create"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger booking-validation"></div>
+
+                <div class="booking-section-title">
+                    <span>01</span>
+                    Thông tin khách hàng
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label asp-for="FullName" class="form-label"></label>
+                        <input asp-for="FullName"
+                               class="form-control"
+                               placeholder="Nhập họ và tên" />
+                        <span asp-validation-for="FullName"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Phone" class="form-label"></label>
+                        <input asp-for="Phone"
+                               class="form-control"
+                               placeholder="Nhập số điện thoại" />
+                        <span asp-validation-for="Phone"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email"
+                               class="form-control"
+                               placeholder="Nhập địa chỉ email" />
+                        <span asp-validation-for="Email"
+                              class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="booking-section-title">
+                    <span>02</span>
+                    Thông tin sự kiện
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="EventId" class="form-label"></label>
+                    <select asp-for="EventId"
+                            asp-items="Model.Events"
+                            class="form-select">
+                        <option value="0">-- Chọn sự kiện --</option>
+                    </select>
+                    <span asp-validation-for="EventId"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="NumberOfGuests" class="form-label"></label>
+                    <input asp-for="NumberOfGuests"
+                           type="number"
+                           min="1"
+                           class="form-control"
+                           placeholder="Nhập số lượng khách" />
+                    <span asp-validation-for="NumberOfGuests"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Note" class="form-label"></label>
+                    <textarea asp-for="Note"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Nhập yêu cầu hoặc ghi chú (nếu có)"></textarea>
+                    <span asp-validation-for="Note"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="booking-note">
+                    <strong>Lưu ý:</strong>
+                    Đăng ký của bạn sẽ ở trạng thái chờ duyệt.
+                    Tuấn Bảo Palace sẽ liên hệ để xác nhận thông tin.
+                </div>
+
+                <div class="booking-actions">
+                    <button type="submit" class="btn-booking-submit">
+                        GỬI ĐĂNG KÝ
+                        <span>→</span>
+                    </button>
+
+                    <a asp-controller="Event"
+                       asp-action="Index"
+                       class="btn-booking-back">
+                        Quay lại danh sách sự kiện
+                    </a>
+                </div>
+
+            </form>
+        </div>
+
+        <div class="booking-footer-text">
+            TUAN BAO PALACE · EVENT MANAGEMENT SYSTEM
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+<style>
+                    .booking-menu-section {
+    margin: 30px 0;
+    padding: 25px;
+    background: #F7F5EF;
+    border-radius: 14px;
+}
+
+.booking-menu-heading {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.booking-menu-heading h2 {
+    color: #003C32;
+    font-weight: 700;
+}
+
+.booking-menu-heading p {
+    color: #777F7B;
+}
+
+.booking-menu-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(220px, 1fr)
+    );
+    gap: 20px;
+}
+
+.booking-menu-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #E5DFD0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.booking-menu-card img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+}
+
+.booking-menu-no-image {
+    height: 175px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #EAE8E0;
+    color: #777F7B;
+}
+
+.booking-menu-content {
+    padding: 17px;
+}
+
+.booking-menu-content h3 {
+    color: #003C32;
+    font-size: 19px;
+    font-weight: 700;
+    margin-top: 10px;
+}
+
+.booking-menu-category {
+    color: #B38C35;
+    font-weight: 600;
+}
+
+.booking-menu-content strong {
+    color: #B38C35;
+    font-size: 17px;
+}
+
+.booking-menu-featured {
+    display: inline-block;
+    background: #003C32;
+    color: #D4AF55;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.booking-menu-empty {
+    padding: 20px;
+    text-align: center;
+    background: white;
+    color: #777F7B;
+    border-radius: 10px;
+}

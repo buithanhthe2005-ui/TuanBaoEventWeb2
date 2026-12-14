@@ -1,0 +1,145 @@
+﻿@model TuanBaoEventWeb2.Models.ContactViewModel
+
+@{
+    ViewData["Title"] = "Liên hệ";
+}
+
+<section class="contact-hero">
+    <div class="contact-hero-overlay"></div>
+
+    <div class="container contact-hero-content">
+        <span class="about-eyebrow">WE ARE HERE FOR YOU</span>
+        <h1>Liên Hệ</h1>
+        <p>Hãy chia sẻ với chúng tôi về sự kiện bạn đang dự định tổ chức</p>
+    </div>
+</section>
+
+<section class="contact-section section-padding">
+    <div class="container">
+        <div class="row g-5">
+
+            <div class="col-lg-5">
+                <span class="section-eyebrow">GET IN TOUCH</span>
+                <h2 class="about-heading">
+                    Kết nối cùng
+                    <span>Tuấn Bảo Palace</span>
+                </h2>
+
+                <p class="contact-description">
+                    Chúng tôi luôn sẵn sàng lắng nghe nhu cầu của bạn.
+                    Hãy gửi thông tin để cùng trao đổi về sự kiện sắp tới.
+                </p>
+
+                <div class="contact-info-item">
+                    <div class="contact-info-icon">☎</div>
+                    <div>
+                        <h5>Điện thoại</h5>
+                        <p>0934747602(Mr.Cường)</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-item">
+                    <div class="contact-info-icon">✉</div>
+                    <div>
+                        <h5>Email</h5>
+                        <p>cuongdz69@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-item">
+                    <div class="contact-info-icon">⌖</div>
+                    <div>
+                        <h5>Địa chỉ</h5>
+                        <p>TDP Thủy Sơn 5,P.Thủy Nguyên,TP.Hải Phòng</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="contact-form-card">
+                    <h3>Gửi thông tin liên hệ</h3>
+                    <p class="text-muted mb-4">
+                        Vui lòng điền đầy đủ thông tin bên dưới.
+                    </p>
+
+                    @if (ViewBag.SuccessMessage != null)
+                    {
+                        <div class="alert alert-success" role="alert">
+                            @ViewBag.SuccessMessage
+                        </div>
+                    }
+
+                    <form asp-controller="Home"
+                          asp-action="Contact"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly"
+                             class="text-danger mb-3">
+                        </div>
+
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label asp-for="FullName" class="form-label"></label>
+                                <input asp-for="FullName"
+                                       class="form-control"
+                                       placeholder="Nhập họ và tên" />
+                                <span asp-validation-for="FullName"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Email" class="form-label"></label>
+                                <input asp-for="Email"
+                                       class="form-control"
+                                       placeholder="example@gmail.com" />
+                                <span asp-validation-for="Email"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Phone" class="form-label"></label>
+                                <input asp-for="Phone"
+                                       class="form-control"
+                                       placeholder="Nhập số điện thoại" />
+                                <span asp-validation-for="Phone"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label asp-for="Subject" class="form-label"></label>
+                                <input asp-for="Subject"
+                                       class="form-control"
+                                       placeholder="Ví dụ: Tư vấn tiệc cưới" />
+                                <span asp-validation-for="Subject"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-12">
+                                <label asp-for="Message" class="form-label"></label>
+                                <textarea asp-for="Message"
+                                          class="form-control"
+                                          rows="5"
+                                          placeholder="Nhập nội dung bạn muốn trao đổi..."></textarea>
+                                <span asp-validation-for="Message"
+                                      class="text-danger"></span>
+                            </div>
+
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-gold">
+                                    GỬI THÔNG TIN
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

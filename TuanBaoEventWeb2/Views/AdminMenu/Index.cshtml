@@ -1,0 +1,605 @@
+﻿@model IEnumerable<TuanBaoEventWeb2.Models.Menu>
+
+@{
+    ViewData["Title"] = "Quản lý thực đơn";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+
+    var categories = ViewBag.Categories as IEnumerable<string>
+                     ?? Enumerable.Empty<string>();
+}
+
+<style>
+    .menu-page {
+        color: #252B29;
+        padding: 10px 5px 30px;
+    }
+
+    .menu-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+        .menu-heading h2 {
+            color: #003C32;
+            font-weight: 800;
+            margin: 0 0 6px;
+        }
+
+    .menu-subtitle {
+        color: #777F7B;
+        margin: 0;
+    }
+
+    .menu-gold {
+        color: #B38C35;
+    }
+
+    .menu-stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 25px;
+    }
+
+    .menu-stat {
+        background: #fff;
+        border: 1px solid #e9e5d9;
+        border-radius: 13px;
+        padding: 20px;
+        box-shadow: 0 4px 15px rgba(0, 60, 50, .05);
+    }
+
+    .menu-stat-label {
+        color: #777F7B;
+        font-size: 13px;
+        margin-bottom: 8px;
+    }
+
+    .menu-stat-value {
+        font-size: 27px;
+        font-weight: 800;
+        color: #003C32;
+    }
+
+    .menu-stat-icon {
+        font-size: 23px;
+        margin-bottom: 8px;
+    }
+
+    .menu-panel {
+        background: #fff;
+        border: 1px solid #e9e5d9;
+        border-radius: 14px;
+        padding: 22px;
+        box-shadow: 0 4px 15px rgba(0, 60, 50, .04);
+        margin-bottom: 22px;
+    }
+
+    .menu-panel-title {
+        color: #003C32;
+        font-size: 18px;
+        font-weight: 750;
+        margin-bottom: 18px;
+    }
+
+    .menu-filter .form-control,
+    .menu-filter .form-select {
+        min-height: 43px;
+        border-radius: 8px;
+        border: 1px solid #deded7;
+    }
+
+    .btn-menu-search {
+        background: #003C32;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        min-height: 43px;
+        padding: 0 20px;
+        font-weight: 600;
+    }
+
+        .btn-menu-search:hover {
+            background: #14594B;
+            color: #fff;
+        }
+
+    .btn-menu-reset {
+        border: 1px solid #D4AF55;
+        color: #8d6c24;
+        border-radius: 8px;
+        min-height: 43px;
+        padding: 0 18px;
+        display: inline-flex;
+        align-items: center;
+        text-decoration: none;
+    }
+
+    .menu-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .menu-table thead th {
+            background: #003C32;
+            color: #fff;
+            padding: 14px 12px;
+            font-size: 13px;
+            font-weight: 650;
+            white-space: nowrap;
+        }
+
+        .menu-table tbody td {
+            padding: 13px 12px;
+            border-bottom: 1px solid #eeeae0;
+            vertical-align: middle;
+            font-size: 14px;
+        }
+
+        .menu-table tbody tr:hover {
+            background: #faf9f4;
+        }
+
+    .menu-food-image {
+        width: 65px;
+        height: 55px;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 1px solid #eee;
+    }
+
+    .menu-no-image {
+        width: 65px;
+        height: 55px;
+        border-radius: 8px;
+        background: #f0eee6;
+        color: #8a8a80;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+    }
+
+    .menu-food-name {
+        color: #003C32;
+        font-weight: 700;
+    }
+
+    .menu-price {
+        color: #a47b23;
+        font-weight: 750;
+        white-space: nowrap;
+    }
+
+    .menu-status {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 650;
+        white-space: nowrap;
+    }
+
+        .menu-status.available {
+            background: #e5f4eb;
+            color: #187344;
+        }
+
+        .menu-status.unavailable {
+            background: #fbe9e7;
+            color: #b23a32;
+        }
+
+    .menu-featured {
+        color: #a47b23;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .menu-empty {
+        text-align: center;
+        padding: 45px 15px !important;
+        color: #777F7B;
+    }
+
+    @@media (max-width: 992px) {
+        .menu-stats {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .menu-stats {
+            grid-template-columns: 1fr;
+        }
+
+        .menu-panel {
+            padding: 15px;
+        }
+    }
+</style>
+
+<div class="menu-page">
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show"
+             role="alert">
+            <strong>Thành công!</strong>
+            @TempData["SuccessMessage"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show"
+             role="alert">
+            <strong>Thất bại!</strong>
+            @TempData["ErrorMessage"]
+
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- TIÊU ĐỀ -->
+    <div class="menu-heading">
+        <div>
+            <h2>QUẢN LÝ THỰC ĐƠN</h2>
+            <p class="menu-subtitle">
+                Quản lý danh sách món ăn của Tuấn Bảo Palace
+            </p>
+        </div>
+
+        <div>
+            <a href="/AdminMenu/Create"
+               class="btn btn-warning"
+               style="background:#D4AF55;border-color:#D4AF55;color:#003C32;font-weight:700;padding:11px 18px;border-radius:8px;">
+                + Thêm món ăn
+            </a>
+        </div>
+    </div>
+
+    <!-- THỐNG KÊ -->
+    <div class="menu-stats">
+
+        <div class="menu-stat">
+            <div class="menu-stat-icon">🍽️</div>
+            <div class="menu-stat-label">Tổng số món ăn</div>
+            <div class="menu-stat-value">@ViewBag.TotalMenus</div>
+        </div>
+
+        <div class="menu-stat">
+            <div class="menu-stat-icon">✅</div>
+            <div class="menu-stat-label">Đang phục vụ</div>
+            <div class="menu-stat-value">@ViewBag.AvailableMenus</div>
+        </div>
+
+        <div class="menu-stat">
+            <div class="menu-stat-icon">⛔</div>
+            <div class="menu-stat-label">Hết món</div>
+            <div class="menu-stat-value">@ViewBag.UnavailableMenus</div>
+        </div>
+
+        <div class="menu-stat">
+            <div class="menu-stat-icon">⭐</div>
+            <div class="menu-stat-label">Món nổi bật</div>
+            <div class="menu-stat-value">@ViewBag.FeaturedMenus</div>
+        </div>
+
+    </div>
+
+    <!-- TÌM KIẾM VÀ LỌC -->
+    <div class="menu-panel">
+        <div class="menu-panel-title">
+            🔎 Tìm kiếm và lọc thực đơn
+        </div>
+
+        <form asp-controller="AdminMenu"
+              asp-action="Index"
+              method="get"
+              class="menu-filter">
+
+            <div class="row g-3">
+
+                <div class="col-lg-4 col-md-6">
+                    <label class="form-label fw-semibold">
+                        Từ khóa tìm kiếm
+                    </label>
+                    <input type="text"
+                           name="search"
+                           value="@ViewBag.Search"
+                           class="form-control"
+                           placeholder="Nhập tên món, loại món..." />
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <label class="form-label fw-semibold">
+                        Loại món ăn
+                    </label>
+                    <select name="category" class="form-select">
+                        <option value="">Tất cả loại món</option>
+
+                        @foreach (var item in categories)
+                        {
+                            if (ViewBag.SelectedCategory == item)
+                            {
+                                <option value="@item" selected>@item</option>
+                            }
+                            else
+                            {
+                                <option value="@item">@item</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <label class="form-label fw-semibold">
+                        Trạng thái
+                    </label>
+                    <select name="availability" class="form-select">
+                        <option value="">Tất cả trạng thái</option>
+                        @if (ViewBag.Availability == "available")
+                        {
+                            <option value="available" selected>Còn phục vụ</option>
+                        }
+                        else
+                        {
+                            <option value="available">Còn phục vụ</option>
+                        }
+
+                        @if (ViewBag.Availability == "unavailable")
+                        {
+                            <option value="unavailable" selected>Hết món</option>
+                        }
+                        else
+                        {
+                            <option value="unavailable">Hết món</option>
+                        }
+                    </select>
+                </div>
+
+                <div class="col-lg-2 col-md-6 d-flex align-items-end gap-2">
+                    <button type="submit" class="btn-menu-search">
+                        Tìm kiếm
+                    </button>
+
+                    <a href="/AdminMenu/Index" class="btn-menu-reset">
+                        Xóa lọc
+                    </a>
+                </div>
+
+            </div>
+        </form>
+    </div>
+
+    <!-- DANH SÁCH MÓN ĂN -->
+    <div class="menu-panel">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+            <div class="menu-panel-title mb-0">
+                📋 Danh sách món ăn
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap">
+                <a asp-controller="AdminMenu"
+                   asp-action="Index"
+                   asp-route-search="@ViewBag.Search"
+                   asp-route-category="@ViewBag.SelectedCategory"
+                   class="btn btn-sm btn-outline-success">
+                    Còn phục vụ
+                </a>
+
+                <a asp-controller="AdminMenu"
+                   asp-action="Index"
+                   asp-route-search="@ViewBag.Search"
+                   asp-route-category="@ViewBag.SelectedCategory"
+                   asp-route-availability="unavailable"
+                   class="btn btn-sm btn-outline-danger">
+                    Hết món
+                </a>
+
+                <a asp-controller="AdminMenu"
+                   asp-action="Index"
+                   class="btn btn-sm btn-outline-secondary">
+                    Tất cả
+                </a>
+            </div>
+        </div>
+
+        <div class="table-responsive">
+            <table class="menu-table">
+                <thead>
+                    <tr>
+                        <th>STT</th>
+                        <th>Hình ảnh</th>
+                        <th>Tên món ăn</th>
+                        <th>Loại món</th>
+                        <th>Giá tiền</th>
+                        <th>Trạng thái</th>
+                        <th>Nổi bật</th>
+                        <th>Ngày tạo</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @{
+                        int stt = 1;
+                    }
+
+                    @if (Model != null && Model.Any())
+                    {
+                        foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@stt</td>
+
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                    {
+                                        <img src="@item.ImageUrl"
+                                             alt="@item.Name"
+                                             class="menu-food-image" />
+                                    }
+                                    else
+                                    {
+                                        <div class="menu-no-image">
+                                            Chưa có ảnh
+                                        </div>
+                                    }
+                                </td>
+
+                                <td>
+                                    <div class="menu-food-name">
+                                        @item.Name
+                                    </div>
+                                </td>
+
+                                <td>
+                                    @(string.IsNullOrWhiteSpace(item.Category)
+                                        ? "Chưa phân loại"
+                                        : item.Category)
+                                </td>
+
+                                <td class="menu-price">
+                                    @item.Price.ToString("N0") ₫
+                                </td>
+
+                                <td>
+                                    <div class="d-flex flex-column gap-2">
+                                        @if (item.IsAvailable)
+                                        {
+                                            <span class="menu-status available">
+                                                Còn phục vụ
+                                            </span>
+
+                                            <form asp-controller="AdminMenu"
+                                                  asp-action="ToggleAvailability"
+                                                  method="post">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <input type="hidden" name="id" value="@item.Id" />
+                                                <input type="hidden" name="search" value="@ViewBag.Search" />
+                                                <input type="hidden" name="category" value="@ViewBag.SelectedCategory" />
+                                                <input type="hidden" name="availability" value="@ViewBag.Availability" />
+
+                                                <button type="submit"
+                                                        class="btn btn-sm btn-outline-danger"
+                                                        onclick="return confirm('Bạn muốn chuyển món này sang trạng thái hết món?');">
+                                                    Tắt phục vụ
+                                                </button>
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <span class="menu-status unavailable">
+                                                Hết món
+                                            </span>
+
+                                            <form asp-controller="AdminMenu"
+                                                  asp-action="ToggleAvailability"
+                                                  method="post">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <input type="hidden" name="id" value="@item.Id" />
+                                                <input type="hidden" name="search" value="@ViewBag.Search" />
+                                                <input type="hidden" name="category" value="@ViewBag.SelectedCategory" />
+                                                <input type="hidden" name="availability" value="@ViewBag.Availability" />
+
+                                                <button type="submit"
+                                                        class="btn btn-sm btn-outline-success"
+                                                        onclick="return confirm('Bạn muốn bật phục vụ món này?');">
+                                                    Bật phục vụ
+                                                </button>
+                                            </form>
+                                        }
+                                    </div>
+                                </td>
+
+                                <td>
+                                    @if (item.IsFeatured)
+                                    {
+                                        <span class="menu-featured">
+                                            ⭐ Nổi bật
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">—</span>
+                                    }
+                                </td>
+
+                                <td>
+                                    @item.CreatedAt.ToString("dd/MM/yyyy")
+                                </td>
+
+                                <td>
+                                    <div class="d-flex gap-2 flex-wrap">
+
+                                        <!-- NÚT SỬA -->
+                                        <a asp-controller="AdminMenu"
+                                           asp-action="Edit"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-sm"
+                                           style="background:#D4AF55;color:#003C32;font-weight:700;border-radius:7px;">
+                                            ✏️ Sửa
+                                        </a>
+
+                                        <!-- NÚT XÓA -->
+                                        <form asp-controller="AdminMenu"
+                                              asp-action="Delete"
+                                              asp-route-id="@item.Id"
+                                              method="post"
+                                              onsubmit="return confirm('Bạn có chắc chắn muốn xóa món ăn @item.Name không? Hình ảnh của món ăn này cũng sẽ bị xóa.');">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <button type="submit"
+                                                    class="btn btn-sm"
+                                                    style="background:#b83232;color:white;font-weight:700;border-radius:7px;">
+                                                🗑️ Xóa
+                                            </button>
+                                        </form>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+
+                            stt++;
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="9" class="menu-empty">
+                                <div style="font-size:35px;margin-bottom:10px;">
+                                    🍽️
+                                </div>
+                                <strong>Chưa tìm thấy món ăn nào</strong>
+                                <div class="mt-2">
+                                    Hãy thử thay đổi từ khóa hoặc bộ lọc.
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
